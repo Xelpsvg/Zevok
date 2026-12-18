@@ -1,0 +1,132 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/index.php"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/Deneme/index.php"
+  to = "/Deneme/"
+  status = 301
+
+[[redirects]]
+  from = "/Deneme/diamond_ring.php"
+  to = "/Deneme/diamond_ring.html"
+  status = 301
+
+[[redirects]]
+  from = "/Deneme/love_heart.php"
+  to = "/Deneme/love_heart.html"
+  status = 301
+
+[[redirects]]
+  from = "/Deneme/lily_bouquet.php"
+  to = "/Deneme/lily_bouquet.html"
+  status = 301
+
+# PHP endpoint compatibility routes -> Netlify Functions
+[[redirects]]
+  from = "/api/audit.php"
+  to = "/.netlify/functions/audit"
+  status = 200
+
+[[redirects]]
+  from = "/dnslookup/api.php"
+  to = "/.netlify/functions/dns-lookup"
+  status = 200
+
+[[redirects]]
+  from = "/passguard/api_hash.php"
+  to = "/.netlify/functions/passguard-hash"
+  status = 200
+
+[[redirects]]
+  from = "/passguard/api_cve.php"
+  to = "/.netlify/functions/passguard-cve"
+  status = 200
+
+[[redirects]]
+  from = "/urllogger/api_analyze.php"
+  to = "/.netlify/functions/url-analyze"
+  status = 200
+
+[[redirects]]
+  from = "/urllogger/api_domain.php"
+  to = "/.netlify/functions/url-domain"
+  status = 200
+
+# Admin pages are static HTML; API actions are handled by admin-api.
+[[redirects]]
+  from = "/api/admin"
+  to = "/.netlify/functions/admin-api"
+  status = 200
+
+[[redirects]]
+  from = "/admin/login.php"
+  to = "/admin/login/"
+  status = 301
+
+[[redirects]]
+  from = "/admin/install.php"
+  to = "/admin/install/"
+  status = 301
+
+[[redirects]]
+  from = "/admin/dashboard.php"
+  to = "/admin/dashboard/"
+  status = 301
+
+[[redirects]]
+  from = "/admin/cards.php"
+  to = "/admin/cards/"
+  status = 301
+
+[[redirects]]
+  from = "/admin/events.php"
+  to = "/admin/events/"
+  status = 301
+
+[[redirects]]
+  from = "/admin/logout.php"
+  to = "/admin/login/"
+  status = 302
+
+[[redirects]]
+  from = "/admin/index.php"
+  to = "/admin/dashboard/"
+  status = 302
+
+[[redirects]]
+  from = "/*/index.php"
+  to = "/:splat/"
+  status = 301
+
+
+[[redirects]]
+  from = "/debug.php"
+  to = "/404.html"
+  status = 410
+
+[[redirects]]
+  from = "/rosychecker/*"
+  to = "/404.html"
+  status = 410
+
+[[redirects]]
+  from = "/motdstudio/*"
+  to = "/404.html"
+  status = 410
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

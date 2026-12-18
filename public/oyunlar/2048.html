@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b1b"><meta name="robots" content="noindex,nofollow">
+<title>2048 — QWEROSY Mini Oyunlar</title>
+<style>
+:root{color-scheme:dark;--bg:#100b1b;--panel:#1b1230;--line:#ffffff20;--rose:#ff82b7;--lilac:#c4a7ff;--text:#f6efff;--muted:#aa9dbd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px 36px;background:radial-gradient(circle at 50% -8%,#56307866,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;display:flex;justify-content:center}
+.wrap{width:min(100%,480px);animation:enter .5s ease both}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}a{color:var(--lilac);text-decoration:none;font-size:13px}.brand{color:#fff;font-weight:800;letter-spacing:.1em;font-size:13px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:800}h1{font-size:clamp(38px,10vw,54px);letter-spacing:-.06em;margin:8px 0 4px}h1 span{color:var(--rose)}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.scores{display:flex;gap:8px}.score{min-width:76px;padding:8px 12px;text-align:center;border:1px solid var(--line);border-radius:11px;background:#ffffff08}.score small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}.score b{font-size:20px;font-variant-numeric:tabular-nums}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:10px;background:#ffffff0c;color:#fff;padding:10px 12px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:linear-gradient(110deg,var(--rose),var(--lilac));border:0;color:#211025}.btn:disabled{opacity:.4;cursor:not-allowed}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:10px;border:1px solid #ffffff18;border-radius:18px;background:#251936;box-shadow:0 22px 55px #0005;touch-action:none;user-select:none}.tile{aspect-ratio:1;display:grid;place-items:center;border-radius:11px;background:#39284d;color:#fff;font-weight:850;font-size:clamp(22px,7vw,34px);font-variant-numeric:tabular-nums;transition:background .12s,transform .12s}.tile.filled{animation:pop .13s ease}.v2{background:#59416b}.v4{background:#73517d}.v8{background:#a34f83}.v16{background:#bd527f}.v32{background:#d76b83}.v64{background:#e88e80}.v128{background:#b984dc;font-size:clamp(18px,5.5vw,28px)}.v256{background:#8a82df;font-size:clamp(18px,5.5vw,28px)}.v512{background:#688de2;font-size:clamp(18px,5.5vw,28px)}.v1024,.v2048{background:linear-gradient(135deg,#5bc9ce,#927be7);font-size:clamp(15px,4.5vw,24px);color:#101323}.tile.high{background:#59486f}.help{margin:14px 2px 0;color:var(--muted);font-size:12px;line-height:1.7}.help strong{color:#fff}.status{min-height:24px;margin:10px 2px;color:var(--rose);font-weight:700;font-size:13px}.mobile-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(230px,100%);margin:16px auto 0}.mobile-controls button{height:43px;border-radius:10px;border:1px solid var(--line);background:#ffffff0b;color:white;font-size:17px;touch-action:manipulation}.mobile-controls button:nth-child(1){grid-column:2}.mobile-controls button:nth-child(2){grid-column:1;grid-row:2}.mobile-controls button:nth-child(3){grid-column:2;grid-row:2}.mobile-controls button:nth-child(4){grid-column:3;grid-row:2}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes pop{from{transform:scale(.86)}to{transform:scale(1)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/css/tool-navigation.css">
+</head>
+<body><main class="wrap">
+<header><a href="./">← Mini Oyunlar</a><span class="brand">QWEROSY / PLAY LAB</span></header>
+<nav class="qtn-nav" aria-label="QWEROSY araçları arasında gezinme">
+  <div class="qtn-inner">
+    <a class="qtn-home" href="../" aria-label="QWEROSY ana menü"><span class="qtn-mark">Q</span><span>Ana Menü</span></a>
+    <span class="qtn-divider" aria-hidden="true"></span>
+    <div class="qtn-links"><a href="../urllogger/">URLLogger</a><a href="../passguard/">PassGuard</a><a href="../passgen/">Password Lab</a><a href="../jwt-inspector/">JWT Inspector</a><a href="../header-inspector/">Header Inspector</a><a href="../url-check/">URL Risk Lens</a><a href="../hash-lab/">Hash Lab</a><a href="../cyberencoder/">CyberEncoder</a><a href="../dnslookup/">DNS Lookup</a><a href="../subnetcalc/">SubnetCalc</a><a href="../jsonstudio/">JSON Studio</a><a href="../diff-studio/">Diff Studio</a><a href="../uuid-lab/">UUID Lab</a><a href="../regextester/">Regex Tester</a><a href="../colorstudio/">Color Studio</a><a href="../timestamp/">Timestamp</a><a href="../qrstudio/">QR Studio</a><a href="../hesap-makinesi/">Hesap Makinesi</a><a href="../notepad/">Not Defteri</a><a href="../taskboard/">Görevler</a><a href="../pomodoro/">Pomodoro</a><a href="../son-hesap/">Olasılık Lab.</a><a href="../format-rehberi/">Format Rehberi</a><a href="../oyunlar/" aria-current="page">Mini Oyunlar</a><a href="../privacy/">Gizlilik</a></div>
+  </div>
+</nav>
+
+<div class="eyebrow">PUZZLE · 01</div><h1>204<span>8</span></h1><p class="sub">Aynı sayıları birleştir, 2048'e ulaş. Her hamlede yeni bir taş eklenir.</p>
+<div class="top"><div class="scores"><div class="score"><small>SKOR</small><b id="score">0</b></div><div class="score"><small>REKOR</small><b id="best">0</b></div></div><div class="actions"><button class="btn" id="undo" type="button">↶ Geri al</button><button class="btn primary" id="new" type="button">Yeni oyun</button></div></div>
+<div class="board" id="board" role="grid" aria-label="2048 oyun tahtası"></div><p class="status" id="status" aria-live="polite"></p>
+<div class="mobile-controls" aria-label="Hareket kontrolleri"><button type="button" data-dir="up" aria-label="Yukarı">▲</button><button type="button" data-dir="left" aria-label="Sola">◀</button><button type="button" data-dir="down" aria-label="Aşağı">▼</button><button type="button" data-dir="right" aria-label="Sağa">▶</button></div>
+<p class="help"><strong>Kontroller:</strong> Ok tuşları veya WASD. Telefonda kaydırabilir ya da yön düğmelerini kullanabilirsin. <strong>U</strong> tuşu son hamleyi geri alır. Tahta ve rekor yalnızca bu tarayıcıda saklanır.</p>
+</main>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),boardEl=$('#board'),scoreEl=$('#score'),bestEl=$('#best'),statusEl=$('#status'),undoBtn=$('#undo');
+let grid,score,best=0,previous=null,finished=false,won=false;
+best=0; bestEl.textContent=best;
+function emptyCells(g=grid){const a=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)if(!g[r][c])a.push([r,c]);return a}
+function spawn(){const cells=emptyCells();if(!cells.length)return false;const [r,c]=cells[Math.floor(Math.random()*cells.length)];grid[r][c]=Math.random()<.9?2:4;return true}
+function saveBest(){if(score>best){best=score;bestEl.textContent=best;}}
+function render(){boardEl.innerHTML='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){const v=grid[r][c],d=document.createElement('div');d.className='tile'+(v?' filled v'+Math.min(v,2048):'');d.textContent=v||'';d.setAttribute('role','gridcell');d.setAttribute('aria-label',v?String(v):'Boş');boardEl.appendChild(d)}scoreEl.textContent=score;undoBtn.disabled=!previous}
+function canMove(){for(let r=0;r<4;r++)for(let c=0;c<4;c++){if(!grid[r][c])return true;if(c<3&&grid[r][c]===grid[r][c+1])return true;if(r<3&&grid[r][c]===grid[r+1][c])return true}return false}
+function checkEnd(){if(!canMove()){finished=true;statusEl.textContent='Oyun bitti. Yeni oyunla tekrar deneyebilirsin.';render()}}
+function lineMove(line){const a=line.filter(Boolean),out=[];let gained=0;for(let i=0;i<a.length;i++){if(a[i]===a[i+1]){const v=a[i]*2;out.push(v);gained+=v;i++}else out.push(a[i])}while(out.length<4)out.push(0);return {line:out,gained}}
+function move(dir){if(finished)return;const before=grid.map(row=>row.slice()),oldScore=score,next=grid.map(row=>row.slice());let gained=0;
+ for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){if(dir==='left')line.push(grid[i][j]);if(dir==='right')line.push(grid[i][3-j]);if(dir==='up')line.push(grid[j][i]);if(dir==='down')line.push(grid[3-j][i])}
+  const res=lineMove(line);gained+=res.gained;line=res.line;
+  for(let j=0;j<4;j++){if(dir==='left')next[i][j]=line[j];if(dir==='right')next[i][3-j]=line[j];if(dir==='up')next[j][i]=line[j];if(dir==='down')next[3-j][i]=line[j]}
+ }
+ if(next.every((row,r)=>row.every((v,c)=>v===grid[r][c])))return;
+ previous={grid:before,score:oldScore,won:won};grid=next;score+=gained;spawn();saveBest();if(!won&&grid.some(row=>row.includes(2048))){won=true;statusEl.textContent='Harika! 2048 taşına ulaştın. Devam edebilirsin.'}else statusEl.textContent='';render();checkEnd();
+}
+function reset(){grid=Array.from({length:4},()=>[0,0,0,0]);score=0;previous=null;finished=false;won=false;statusEl.textContent='';spawn();spawn();render()}
+function undo(){if(!previous)return;grid=previous.grid;score=previous.score;won=previous.won;previous=null;finished=false;statusEl.textContent='Son hamle geri alındı.';render()}
+const keyMap={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'};
+document.addEventListener('keydown',e=>{const d=keyMap[e.key];if(d){e.preventDefault();move(d)}else if(e.key.toLowerCase()==='u'){e.preventDefault();undo()}});
+document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.dir)));
+$('#new').addEventListener('click',reset);undoBtn.addEventListener('click',undo);
+let sx=0,sy=0;boardEl.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});boardEl.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))},{passive:true});
+reset();
+})();
+</script><script src="/assets/js/audit.js" defer></script></body></html>

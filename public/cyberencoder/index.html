@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>CyberEncoder — QWEROSY</title><link rel="stylesheet" href="../assets/css/cyber.css">
+<link rel="stylesheet" href="../assets/css/tool-navigation.css">
+</head>
+<body>
+<header class="topbar"><div class="shell topbar-inner"><a class="brand" href="../"><span class="brand-mark">CE</span><span>CYBERENCODER<span class="brand-sub">CLIENT-SIDE DATA LAB</span></span></a><nav class="navlinks"><a href="../urllogger/">URLLogger</a><a href="../passguard/">PassGuard</a><a href="../passgen/">Password Lab</a><a href="../jwt-inspector/">JWT Inspector</a><a href="../header-inspector/">Header Inspector</a><a href="../url-check/">URL Risk Lens</a><a href="../hash-lab/">Hash Lab</a><a href="../">Ana Menü ↗</a></nav></div></header>
+<nav class="qtn-nav" aria-label="QWEROSY araçları arasında gezinme">
+  <div class="qtn-inner">
+    <a class="qtn-home" href="../" aria-label="QWEROSY ana menü"><span class="qtn-mark">Q</span><span>Ana Menü</span></a>
+    <span class="qtn-divider" aria-hidden="true"></span>
+    <div class="qtn-links"><a href="../urllogger/">URLLogger</a><a href="../passguard/">PassGuard</a><a href="../passgen/">Password Lab</a><a href="../jwt-inspector/">JWT Inspector</a><a href="../header-inspector/">Header Inspector</a><a href="../url-check/">URL Risk Lens</a><a href="../hash-lab/">Hash Lab</a><a href="../cyberencoder/" aria-current="page">CyberEncoder</a><a href="../dnslookup/">DNS Lookup</a><a href="../subnetcalc/">SubnetCalc</a><a href="../jsonstudio/">JSON Studio</a><a href="../diff-studio/">Diff Studio</a><a href="../uuid-lab/">UUID Lab</a><a href="../regextester/">Regex Tester</a><a href="../colorstudio/">Color Studio</a><a href="../timestamp/">Timestamp</a><a href="../qrstudio/">QR Studio</a><a href="../hesap-makinesi/">Hesap Makinesi</a><a href="../notepad/">Not Defteri</a><a href="../taskboard/">Görevler</a><a href="../pomodoro/">Pomodoro</a><a href="../son-hesap/">Olasılık Lab.</a><a href="../format-rehberi/">Format Rehberi</a><a href="../oyunlar/">Mini Oyunlar</a><a href="../privacy/">Gizlilik</a></div>
+  </div>
+</nav>
+
+<main class="shell">
+<section class="hero"><div class="eyebrow">LOCAL PROCESSING · NO UPLOAD</div><h1>Metinini dönüştür.<br><span class="gradient">Verini dışarı gönderme.</span></h1><p>Base64, Hex, URL, Binary kodlama ve yaygın özet algoritmaları. Tüm işlemler bu sayfada, tarayıcında çalışır; girişlerin bir sunucuya veya üçüncü taraf hizmete gönderilmez.</p></section>
+<section class="panel" aria-labelledby="encoder-title"><h2 class="panel-title" id="encoder-title">Dönüştürme konsolu <span>CYBERENCODER / 1.0</span></h2>
+<div class="form-grid"><div class="field"><label for="operation">İşlem</label><select id="operation"><option value="base64-encode">Base64 Encode</option><option value="base64-decode">Base64 Decode</option><option value="hex-encode">Hex Encode</option><option value="hex-decode">Hex Decode</option><option value="url-encode">URL Encode</option><option value="url-decode">URL Decode</option><option value="binary-encode">Binary Encode</option><option value="binary-decode">Binary Decode</option><option value="md5">MD5 Hash</option><option value="sha1">SHA-1 Hash</option><option value="sha256">SHA-256 Hash</option><option value="sha384">SHA-384 Hash</option><option value="sha512">SHA-512 Hash</option></select><small>Hash işlemleri tek yönlüdür; hash çıktısından özgün metin geri elde edilemez.</small></div><div class="field"><label>Girdi bilgileri</label><div class="hint">UTF-8 metin • en fazla 500.000 karakter</div><div class="stats"><span class="stat">Karakter: <strong id="inputChars">0</strong></span><span class="stat">UTF-8 bayt: <strong id="inputBytes">0</strong></span></div></div></div>
+<div class="field" style="margin-top:15px"><label for="inputText">Girdi</label><textarea id="inputText" maxlength="500000" spellcheck="false" placeholder="Dönüştürmek istediğin metni buraya yaz veya yapıştır..."></textarea></div>
+<div class="actions"><button type="button" class="btn" id="convertBtn">▶ Dönüştür</button><button type="button" class="btn secondary" id="copyBtn">Sonucu kopyala</button><button type="button" class="btn secondary" id="clearBtn">Temizle</button></div>
+<div id="message" class="notice hidden" role="status" aria-live="polite"></div>
+<div class="field" style="margin-top:18px"><label for="outputText">Sonuç</label><div class="stats"><span class="stat">Karakter: <strong id="outputChars">0</strong></span><span class="stat">UTF-8 bayt: <strong id="outputBytes">0</strong></span></div><pre id="outputText" class="result" aria-live="polite">Sonuç burada gösterilir.</pre></div>
+<div class="notice">Güvenlik notu: MD5 ve SHA-1 eski özet algoritmalarıdır ve modern parola saklama için uygun değildir. Parolaları saklamak için bcrypt veya Argon2id gibi parola özetleme yöntemleri tercih edilmelidir. Bu sayfa parola saklamaz.</div>
+</section></main><footer class="footer"><span>QWEROSY · CYBERENCODER · İstemci tarafında işlem</span><a href="../">Ana sayfa</a></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const encoder = new TextEncoder();
+const decoder = new TextDecoder('utf-8', { fatal: true });
+function bytesToHex(bytes){ return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join(''); }
+function bytesToBinary(bytes){ return Array.from(bytes,b=>b.toString(2).padStart(8,'0')).join(' '); }
+function bytesToBase64(bytes){ let binary=''; const step=0x8000; for(let i=0;i<bytes.length;i+=step) binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+step,bytes.length))); return btoa(binary); }
+function base64ToBytes(input){ const compact=input.replace(/\s+/g,''); if(!compact || compact.length%4!==0 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(compact)) throw new Error('Geçersiz Base64. Karakterleri ve = dolgu işaretlerini kontrol et.'); const b=atob(compact); return Uint8Array.from(b,c=>c.charCodeAt(0)); }
+function hexToBytes(input){ const s=input.replace(/\s+/g,'').replace(/^0x/i,''); if(!s || !/^[0-9a-f]+$/i.test(s) || s.length%2) throw new Error('Geçersiz Hex. Yalnızca 0–9/a–f karakterleri kullanılmalı ve karakter sayısı çift olmalı.'); const out=new Uint8Array(s.length/2); for(let i=0;i<s.length;i+=2) out[i/2]=parseInt(s.slice(i,i+2),16); return out; }
+function binaryToBytes(input){ const compact=input.replace(/\s+/g,''); if(!compact || !/^[01]+$/.test(compact) || compact.length%8) throw new Error('Geçersiz Binary. Yalnızca 0 ve 1 kullanılmalı; toplam bit sayısı 8’in katı olmalı.'); const out=new Uint8Array(compact.length/8); for(let i=0;i<compact.length;i+=8) out[i/8]=parseInt(compact.slice(i,i+8),2); return out; }
+function bytesToUtf8(bytes, label){ try{return decoder.decode(bytes);}catch{throw new Error(label+' çıktısı geçerli UTF-8 metni değil.');} }
+function padBytes(bytes, littleEndian){ const n=bytes.length, out=Array.from(bytes); out.push(0x80); while(out.length%64!==56) out.push(0); const bits=n*8; if(littleEndian){ for(let i=0;i<8;i++) out.push(i<4?Math.floor(bits/2**(i*8))&255:0); } else { for(let i=7;i>=0;i--) out.push(i<4?Math.floor(bits/2**(i*8))&255:0); } return out; }
+function md5(bytes){
+ const data=padBytes(bytes,true), shifts=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21], K=Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0); let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+ for(let offset=0;offset<data.length;offset+=64){const M=[];for(let j=0;j<16;j++)M[j]=(data[offset+j*4]|data[offset+j*4+1]<<8|data[offset+j*4+2]<<16|data[offset+j*4+3]<<24)>>>0;let A=a0,B=b0,C=c0,D=d0;
+  for(let i=0;i<64;i++){let F,g,s;if(i<16){F=(B&C)|(~B&D);g=i;s=shifts[i%4];}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16;s=shifts[4+i%4];}else if(i<48){F=B^C^D;g=(3*i+5)%16;s=shifts[8+i%4];}else{F=C^(B|~D);g=(7*i)%16;s=shifts[12+i%4];}const sum=(A+F+K[i]+M[g])>>>0;const rot=((sum<<s)|(sum>>>(32-s)))>>>0;const temp=D;D=C;C=B;B=(B+rot)>>>0;A=temp;}
+  a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0;
+ }
+ const out=[];for(const n of [a0,b0,c0,d0])out.push(n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255);return Uint8Array.from(out);
+}
+function sha1(bytes){
+ const data=padBytes(bytes,false); let h0=0x67452301,h1=0xefcdab89,h2=0x98badcfe,h3=0x10325476,h4=0xc3d2e1f0;
+ for(let offset=0;offset<data.length;offset+=64){const w=new Uint32Array(80);for(let i=0;i<16;i++)w[i]=((data[offset+i*4]<<24)|(data[offset+i*4+1]<<16)|(data[offset+i*4+2]<<8)|data[offset+i*4+3])>>>0;for(let i=16;i<80;i++){const x=w[i-3]^w[i-8]^w[i-14]^w[i-16];w[i]=((x<<1)|(x>>>31))>>>0;}let a=h0,b=h1,c=h2,d=h3,e=h4;
+ for(let i=0;i<80;i++){let f,k;if(i<20){f=(b&c)|(~b&d);k=0x5a827999;}else if(i<40){f=b^c^d;k=0x6ed9eba1;}else if(i<60){f=(b&c)|(b&d)|(c&d);k=0x8f1bbcdc;}else{f=b^c^d;k=0xca62c1d6;}const rot=((a<<5)|(a>>>27))>>>0;const temp=(rot+f+e+k+w[i])>>>0;e=d;d=c;c=((b<<30)|(b>>>2))>>>0;b=a;a=temp;}
+ h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;
+ }
+ const out=[];for(const n of [h0,h1,h2,h3,h4])out.push((n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255);return Uint8Array.from(out);
+}
+function showMessage(text, error=false){const el=$('message');el.textContent=text;el.classList.remove('hidden','error','success');el.classList.add(error?'error':'success');}
+function updateLengths(){const val=$('inputText').value; $('inputChars').textContent=String(val.length);$('inputBytes').textContent=String(encoder.encode(val).length);}
+function output(value){$('outputText').textContent=value;const bytes=encoder.encode(value);$('outputChars').textContent=String(value.length);$('outputBytes').textContent=String(bytes.length);}
+async function convert(){const input=$('inputText').value, op=$('operation').value;try{let result;const bytes=encoder.encode(input);switch(op){case'base64-encode':result=bytesToBase64(bytes);break;case'base64-decode':result=bytesToUtf8(base64ToBytes(input),'Base64');break;case'hex-encode':result=bytesToHex(bytes);break;case'hex-decode':result=bytesToUtf8(hexToBytes(input),'Hex');break;case'url-encode':result=encodeURIComponent(input);break;case'url-decode':try{result=decodeURIComponent(input);}catch{throw new Error('Geçersiz URL kodlaması. % işaretlerinin ardından iki geçerli onaltılık basamak gelmeli.');}break;case'binary-encode':result=bytesToBinary(bytes);break;case'binary-decode':result=bytesToUtf8(binaryToBytes(input),'Binary');break;case'md5':result=bytesToHex(md5(bytes));break;case'sha1':result=bytesToHex(sha1(bytes));break;case'sha256':case'sha384':case'sha512':if(!globalThis.crypto?.subtle)throw new Error('Web Crypto API desteklenmiyor. Güvenli bağlantı (HTTPS) üzerinden açmayı dene.');{const algo={sha256:'SHA-256',sha384:'SHA-384',sha512:'SHA-512'}[op];result=bytesToHex(new Uint8Array(await crypto.subtle.digest(algo,bytes)));}break;default:throw new Error('Bilinmeyen işlem.');}output(result);showMessage('İşlem tamamlandı. Girdi yalnızca bu tarayıcıda işlendi.');}catch(err){showMessage(err instanceof Error?err.message:'Dönüştürme başarısız oldu.',true);}}
+$('inputText').addEventListener('input',()=>{updateLengths();});$('convertBtn').addEventListener('click',convert);$('operation').addEventListener('change',()=>{if($('inputText').value)convert();});$('clearBtn').addEventListener('click',()=>{$('inputText').value='';output('Sonuç burada gösterilir.');updateLengths();$('message').classList.add('hidden');$('inputText').focus();});$('copyBtn').addEventListener('click',async()=>{const value=$('outputText').textContent;if(!value||value==='Sonuç burada gösterilir.'){showMessage('Kopyalanacak sonuç yok.',true);return;}try{await navigator.clipboard.writeText(value);showMessage('Sonuç panoya kopyalandı.');}catch{showMessage('Tarayıcı panoya erişimi reddetti. Sonucu seçip elle kopyala.',true);}});
+updateLengths();
+</script><script src="/assets/js/audit.js" defer></script></body></html>

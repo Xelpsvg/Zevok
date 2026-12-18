@@ -1,0 +1,18 @@
+{
+  "name": "qwerosy-v4-netlify",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "description": "QWEROSY V4 static site and Netlify Functions",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "hash-wasm": "^4.12.0",
+    "@netlify/blobs": "^9.1.0",
+    "ipaddr.js": "^2.2.0"
+  },
+  "scripts": {
+    "dev": "npx netlify-cli dev",
+    "build": "npx netlify-cli build",
+    "deploy": "npx netlify-cli deploy --prod --build"
+  }
+}

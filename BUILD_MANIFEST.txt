@@ -1,0 +1,27 @@
+QWEROSY V4 NETLIFY MERGED PACKAGE
+Generated: 2026-12-18
+
+INPUTS
+- d.zip: 239868 bytes
+  SHA256: 3537067c87c84f076a58ec73bbcd91ae650f10517ee3e8a5eb555b5ab73efb83
+- QWEROSY_V4_FULL_NETLIFY.zip: 202722 bytes
+  SHA256: 5276990ee6e14715fabd8731a3d322ce1ab6f967a9d229a3a09acb8f82d7e63a
+
+SOURCE AUDIT
+- d.zip regular files: 92
+- PHP files inventoried and mapped in MIGRATION_AUDIT_TR.md: 53
+- Existing Netlify ZIP regular files: 60
+- Existing Netlify public tree retained; admin UI, audit client, Functions, Blobs data model and migration documentation added.
+
+STATIC VALIDATION
+- Node syntax checks: 13 JavaScript / MJS files passed.
+- Inline HTML JavaScript: 42 HTML pages inspected; no inline script syntax errors.
+- Relative HTML links/assets: 0 missing.
+- netlify.toml: parsed successfully as TOML.
+- public PHP files: 0.
+- Source MySQL db-config.php and credentials are not included.
+
+BUILD LIMITATION
+- npm install was attempted, but dependency installation did not finish within the execution environment timeout.
+- Consequently, Netlify CLI build/deploy, Netlify Blobs runtime and live third-party service integration have NOT been verified here.
+- Follow README_DEPLOY_TR.md for npm install, netlify dev, build, environment setup and production deployment.

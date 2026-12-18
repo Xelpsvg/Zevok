@@ -1,0 +1,17 @@
+(()=>{'use strict';
+const endpoint='/.netlify/functions/audit';
+const send=async data=>{try{return await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})}catch{return null}};
+let allowed=null;
+const panel=document.createElement('aside');
+panel.style.cssText='position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;padding:16px 18px;background:#101b2c;color:#eef6ff;border:1px solid #34506f;border-radius:14px;box-shadow:0 12px 40px #0009;font:14px/1.55 system-ui;display:none';
+panel.innerHTML='<strong>Gizlilik ve kullanım kayıtları</strong><p style="margin:6px 0 12px">Onay verirsen sayfa ziyaretleri, araç bağlantıları, oyun etkileşimleri ve URLLogger alan adı sorguları; tarih, sayfa ve IP adresinin anahtarlı özetiyle kaydedilir. Parola, token, not ve form içerikleri kaydedilmez. Tercihin bu tarayıcı oturumu boyunca geçerlidir; “Gizlilik tercihleri” düğmesinden değiştirebilirsin.</p><button data-yes style="padding:9px 13px;margin-right:8px">Kabul et</button><button data-no style="padding:9px 13px">Reddet</button>';
+document.body.appendChild(panel);
+const manage=document.createElement('button');manage.type='button';manage.textContent='Gizlilik tercihleri';manage.style.cssText='position:fixed;z-index:99998;right:12px;bottom:12px;padding:8px 11px;border-radius:10px;border:1px solid #34506f;background:#101b2c;color:#eef6ff;font:12px system-ui;cursor:pointer';document.body.appendChild(manage);
+manage.onclick=()=>{panel.style.display='block'};
+const track=data=>{if(allowed===true)send({...data,page_path:location.pathname})};
+const choose=async yes=>{allowed=yes;await send({action:'consent',allow:yes});panel.style.display='none';if(yes)track({event_type:'page_view'})};
+panel.querySelector('[data-yes]').onclick=()=>choose(true);panel.querySelector('[data-no]').onclick=()=>choose(false);
+(async()=>{try{const r=await send({action:'status'}),d=r?await r.json():{};if(d.consent===true){allowed=true;track({event_type:'page_view'})}else if(d.consent===false){allowed=false}else panel.style.display='block'}catch{panel.style.display='block'}})();
+document.addEventListener('click',e=>{if(allowed!==true)return;const el=e.target.closest('a,button,[role="button"]');if(!el||el===manage||panel.contains(el))return;const target=(el.getAttribute('aria-label')||el.innerText||el.getAttribute('href')||el.id||'interaction').toString().trim().slice(0,200);track({event_type:el.closest('[data-game]')?'game_action':'navigation',target})});
+document.addEventListener('submit',e=>{if(allowed!==true||!location.pathname.toLowerCase().includes('/urllogger/'))return;const form=e.target,field=form.querySelector('input[name="url"],input[name="domain"],input[type="url"]');if(!field?.value)return;let host='';try{const raw=field.value.trim();host=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:'https://'+raw).hostname.toLowerCase()}catch{host=field.value.trim().split(/[/?#]/)[0].slice(0,253).toLowerCase()}track({event_type:'tool_query',target:'URLLogger',query_value:host})},true);
+})();

@@ -1,0 +1,97 @@
+/* Shared QWEROSY navigation for tool and game subpages. */
+.qtn-nav {
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  border-bottom: 1px solid rgba(110, 160, 190, .16);
+  background: linear-gradient(90deg, rgba(7, 14, 27, .96), rgba(10, 20, 35, .92));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .10);
+}
+.qtn-inner {
+  width: min(1280px, 100%);
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 6px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.qtn-home {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c9dced;
+  text-decoration: none;
+  font: 700 10px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.qtn-mark {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(103, 232, 249, .32);
+  border-radius: 8px;
+  color: #8ceafa;
+  background: linear-gradient(145deg, rgba(37, 99, 235, .24), rgba(8, 145, 178, .16));
+  font-size: 14px;
+  font-weight: 900;
+}
+.qtn-divider {
+  flex: 0 0 1px;
+  height: 22px;
+  background: rgba(148, 163, 184, .20);
+}
+.qtn-links {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 232, 249, .28) transparent;
+}
+.qtn-links::-webkit-scrollbar { height: 3px; }
+.qtn-links::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(103, 232, 249, .28); }
+.qtn-links a {
+  flex: 0 0 auto;
+  min-height: 31px;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #91a7bd;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 600 10px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+.qtn-links a:hover {
+  color: #e8f8ff;
+  border-color: rgba(103, 232, 249, .18);
+  background: rgba(103, 232, 249, .06);
+}
+.qtn-links a[aria-current="page"] {
+  color: #a5f3fc;
+  border-color: rgba(34, 211, 238, .28);
+  background: rgba(8, 145, 178, .14);
+}
+.qtn-home:focus-visible,
+.qtn-links a:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  .qtn-inner { display: block; min-height: 0; padding: 5px 12px 6px; }
+  .qtn-home, .qtn-divider { display: none; }
+  .qtn-links { gap: 2px; }
+  .qtn-links a { min-height: 30px; padding: 7px 9px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qtn-links a { transition: none; }
+}

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="İnternet bağlantınızı gerçek indirme, yükleme, gecikme ve jitter ölçümleriyle analiz edin.">
+  <title>PULSE Speedtest — İnternet Performans Analizi</title>
+  <style>
+    :root{
+      color-scheme:dark; --bg:#080d19; --panel:#101827; --panel2:#0d1523; --line:rgba(148,163,184,.13);
+      --muted:#8290a6; --text:#eef4ff; --cyan:#54d7e8; --blue:#638bff; --green:#55dfa6; --amber:#f5bf67;
+      --red:#ff7185; --radius:22px; --shadow:0 22px 70px rgba(0,0,0,.25)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 13% 0%,rgba(38,101,165,.18),transparent 34%),radial-gradient(ellipse at 92% 10%,rgba(76,64,159,.16),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+    button{font:inherit} .wrap{width:min(1160px,calc(100% - 40px));margin:auto;position:relative}
+    .topbar{height:76px;border-bottom:1px solid rgba(148,163,184,.1);background:rgba(8,13,25,.72);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .brand-mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#48d5e6,#5a77f7);box-shadow:0 8px 24px rgba(72,182,232,.2);color:#071321}
+    .brand-mark svg{width:22px;height:22px}.brand-name{font-size:15px;font-weight:850;letter-spacing:.16em}.brand-sub{display:block;font-size:9px;font-weight:650;letter-spacing:.2em;color:#8091a9;margin-top:3px}
+    .nav-links{display:flex;align-items:center;gap:28px}.nav-links a{color:#a2aec1;text-decoration:none;font-size:12px;font-weight:650;transition:.2s}.nav-links a:hover{color:#fff}
+    .server-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(16,24,39,.72);padding:9px 12px;border-radius:99px;color:#c5d3e5;font-size:11px;font-weight:650;white-space:nowrap}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(85,223,166,.65)}
+    .hero{padding:57px 0 27px;text-align:center}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#65cddd;font-weight:850;display:inline-flex;align-items:center;gap:9px}.eyebrow:before,.eyebrow:after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#4cc9db)}.eyebrow:after{transform:rotate(180deg)}
+    h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;line-height:1.08;margin:17px 0 12px;font-weight:830}.gradient-text{background:linear-gradient(95deg,#eafaff 15%,#74dbe7 52%,#91a8ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:610px;margin:0 auto;color:#99a8bd;font-size:14px;line-height:1.8}
+    .test-shell{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(270px,.78fr);gap:16px;align-items:stretch}
+    .card{background:linear-gradient(145deg,rgba(19,30,48,.96),rgba(12,20,34,.97));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .main-card{padding:25px 27px 24px;position:relative;min-height:430px}.main-card:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(58,159,210,.08);filter:blur(65px);right:4%;top:8%;pointer-events:none}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:1}.section-kicker{font-size:10px;letter-spacing:.16em;color:#8495ac;font-weight:800;text-transform:uppercase}.secure-tag{font-size:10px;color:#85ddb9;background:rgba(70,190,139,.09);border:1px solid rgba(85,223,166,.17);border-radius:99px;padding:7px 10px;display:flex;align-items:center;gap:7px}.secure-tag svg{width:12px;height:12px}
+    .test-content{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:12px;position:relative;z-index:1;padding:24px 5px 8px}
+    .gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.gauge{width:min(100%,285px);aspect-ratio:1;position:relative;display:grid;place-items:center}.gauge svg{width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}.gauge-track{fill:none;stroke:rgba(120,146,177,.13);stroke-width:12}.gauge-progress{fill:none;stroke:url(#gaugeGradient);stroke-width:12;stroke-linecap:round;stroke-dasharray:628.3;stroke-dashoffset:628.3;transition:stroke-dashoffset .45s ease}.gauge-inner{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle,rgba(39,75,104,.23),rgba(9,17,30,.18) 68%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+    .gauge-label{font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:#8499b4;font-weight:800}.gauge-number{font-size:clamp(39px,5vw,55px);font-weight:790;letter-spacing:-.065em;line-height:1.15;margin:7px 0 0;font-variant-numeric:tabular-nums}.gauge-unit{font-size:12px;color:#9fadc2;font-weight:650}.gauge-caption{font-size:10px;color:#72839b;margin-top:11px}
+    .test-info{display:flex;flex-direction:column;gap:16px}.test-status{display:flex;align-items:center;gap:10px;color:#c4d1e3;font-size:12px;font-weight:700}.status-icon{height:31px;width:31px;border-radius:10px;background:rgba(83,211,226,.1);display:grid;place-items:center;color:var(--cyan)}.status-icon svg{width:16px;height:16px}.stage-text{font-size:11px;color:#8494aa;font-weight:550;margin-top:3px}
+    .phase-list{display:grid;gap:9px}.phase{display:flex;align-items:center;gap:10px;color:#718198;font-size:11px}.phase-bullet{width:7px;height:7px;border:1px solid #52627a;border-radius:50%;flex:0 0 auto}.phase.active{color:#e4edf9}.phase.active .phase-bullet{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px rgba(84,215,232,.55)}.phase.done .phase-bullet{background:var(--green);border-color:var(--green)}
+    .progress-track{height:4px;background:rgba(140,160,190,.13);border-radius:9px;overflow:hidden;margin-top:1px}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:9px;transition:width .4s ease}
+    .action-row{display:flex;align-items:center;gap:10px;margin-top:4px}.primary-btn{border:0;border-radius:13px;padding:14px 20px;background:linear-gradient(105deg,#50d2df,#6d94ff);color:#071321;font-weight:850;font-size:12px;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 25px rgba(71,185,222,.17);transition:transform .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px}.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.primary-btn:disabled{opacity:.58;cursor:wait;transform:none}.primary-btn svg{width:16px;height:16px}.helper{font-size:10px;color:#718198;line-height:1.55}.side-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini-metric{padding:12px 13px;border:1px solid rgba(148,163,184,.1);border-radius:13px;background:rgba(7,14,26,.34)}.mini-label{font-size:9px;color:#8292a8;letter-spacing:.1em;text-transform:uppercase;font-weight:750}.mini-value{font-size:19px;font-weight:760;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums}.mini-unit{font-size:10px;color:#8595aa;font-weight:600;margin-left:3px}
+    .summary-card{padding:22px 20px;display:flex;flex-direction:column}.summary-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.summary-head h2{font-size:14px;margin:0;font-weight:750}.live-label{display:flex;align-items:center;gap:6px;color:#8ed9bd;font-size:9px;font-weight:800;letter-spacing:.12em}.live-label .dot{width:6px;height:6px}
+    .big-stat{padding:17px 0;border-bottom:1px solid rgba(148,163,184,.1)}.big-stat:last-of-type{border-bottom:0}.big-stat-top{display:flex;align-items:center;justify-content:space-between}.big-stat-name{display:flex;align-items:center;gap:9px;color:#9dabc0;font-size:11px;font-weight:680}.metric-icon{width:25px;height:25px;border-radius:8px;display:grid;place-items:center}.metric-icon svg{width:13px;height:13px}.metric-icon.down{background:rgba(83,210,223,.1);color:#65d5e2}.metric-icon.up{background:rgba(111,144,255,.12);color:#92aaff}.metric-icon.ping{background:rgba(85,223,166,.1);color:#6be1af}.metric-icon.jitter{background:rgba(245,191,103,.1);color:#f5c475}.big-stat-value{font-size:29px;font-weight:790;letter-spacing:-.055em;font-variant-numeric:tabular-nums}.big-stat-value span{font-size:10px;color:#8493a7;font-weight:650;letter-spacing:0;margin-left:5px}.stat-note{font-size:9px;color:#718198;margin-top:3px;margin-left:34px}
+    .section{margin-top:28px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:13px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.025em}.section-head p{color:#8291a5;font-size:11px;margin:5px 0 0}.section-note{font-size:10px;color:#72849c}
+    .quality-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quality-card{padding:18px 18px 17px;border-radius:18px;background:linear-gradient(145deg,rgba(18,28,45,.94),rgba(12,19,32,.96));border:1px solid var(--line);min-height:154px}.quality-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.quality-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:750}.quality-title svg{width:17px;height:17px;color:#8baaff}.score{font-size:22px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.score small{font-size:9px;color:#7e8ea4;letter-spacing:0;font-weight:650}.quality-tag{display:inline-flex;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:800;background:rgba(83,210,223,.09);color:#8fe0e7;margin-top:13px}.quality-tag.good{background:rgba(85,223,166,.09);color:#81e1b6}.quality-tag.mid{background:rgba(245,191,103,.1);color:#f4ca82}.quality-tag.bad{background:rgba(255,113,133,.1);color:#ff92a2}.quality-bar{height:4px;background:rgba(148,163,184,.12);border-radius:8px;margin-top:11px;overflow:hidden}.quality-bar span{height:100%;display:block;width:0;background:linear-gradient(90deg,#f0bd70,#54d7e8,#66dfa9);border-radius:8px;transition:width .5s}.quality-desc{font-size:10px;color:#7f8ea3;margin-top:9px;line-height:1.45}
+    .detail-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:13px}.detail-card{padding:19px 20px;border-radius:18px;background:linear-gradient(145deg,rgba(17,27,44,.94),rgba(11,18,31,.96));border:1px solid var(--line)}.detail-card h3{font-size:12px;margin:0 0 16px;font-weight:750}.chart-wrap{height:130px;position:relative}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:11px}.legend{display:flex;align-items:center;gap:6px;color:#8493a7;font-size:9px}.legend i{width:7px;height:7px;border-radius:50%;display:block}.legend .idle{background:#5bd8e6}.legend .download{background:#7895ff}.legend .upload{background:#6de0ad}
+    .diag-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diag{padding:12px;border-radius:12px;background:rgba(7,14,26,.35);border:1px solid rgba(148,163,184,.08)}.diag-label{font-size:9px;color:#8190a5;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.diag-val{font-size:19px;font-weight:780;margin-top:6px;letter-spacing:-.04em}.diag-unit{font-size:9px;color:#8493a7;font-weight:600;margin-left:3px}.diag-foot{font-size:9px;color:#6f8096;margin-top:4px;line-height:1.4}
+    .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.info-card{padding:19px 20px;border-radius:18px;background:linear-gradient(145deg,rgba(17,27,44,.94),rgba(11,18,31,.96));border:1px solid var(--line)}.info-card h3{font-size:12px;margin:0 0 13px}.info-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(148,163,184,.08);font-size:10px}.info-row:last-child{border-bottom:0}.info-row span:first-child{color:#8190a5}.info-row span:last-child{color:#d1ddeb;font-weight:650;text-align:right}.history-empty{font-size:10px;color:#72839a;line-height:1.65}.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(148,163,184,.08)}.history-item:last-child{border-bottom:0}.history-time{font-size:9px;color:#75869d}.history-speeds{display:flex;gap:10px;font-size:10px;font-weight:750}.history-speeds b:first-child{color:#6dd9e4}.history-speeds b:last-child{color:#91a8ff}
+    .tools-row{display:flex;gap:8px}.ghost-btn{background:rgba(126,148,178,.07);border:1px solid rgba(148,163,184,.13);color:#b3c1d4;border-radius:9px;padding:8px 10px;font-size:9px;font-weight:750;cursor:pointer;transition:.2s}.ghost-btn:hover{background:rgba(126,148,178,.14);color:#fff}.ghost-btn:disabled{opacity:.4;cursor:not-allowed}
+    .notice{margin-top:17px;border:1px solid rgba(245,191,103,.15);background:rgba(245,191,103,.045);border-radius:12px;padding:12px 14px;color:#a6b2c3;font-size:10px;line-height:1.7}.notice strong{color:#e1c58f}.foot{padding:28px 0 35px;margin-top:30px;border-top:1px solid rgba(148,163,184,.09);display:flex;justify-content:space-between;align-items:center;gap:15px;color:#65758c;font-size:9px}.foot-brand{font-weight:850;letter-spacing:.16em;color:#91a0b5}.foot a{color:#82cbd9;text-decoration:none}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172338;border:1px solid rgba(148,163,184,.18);border-radius:12px;padding:11px 15px;color:#eaf2ff;font-size:11px;box-shadow:var(--shadow);transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.test-shell{grid-template-columns:1fr}.main-card{min-height:unset}.summary-card{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.summary-head{grid-column:1/-1;margin-bottom:4px}.big-stat{padding:13px 0}.big-stat:nth-last-child(1){border-bottom:0}}
+    @media(max-width:620px){.wrap{width:min(100% - 24px,560px)}.topbar{height:65px}.nav-links{display:none}.server-chip{font-size:9px;padding:8px 9px}.hero{padding:40px 0 24px}.hero p{font-size:12px}.main-card{padding:18px 15px 17px}.test-content{grid-template-columns:1fr;gap:8px;padding:20px 0 6px}.gauge{width:min(74vw,260px)}.test-info{width:100%;max-width:360px;margin:0 auto}.phase-list{grid-template-columns:1fr 1fr;column-gap:12px}.action-row{flex-direction:column;align-items:stretch}.primary-btn{width:100%}.helper{text-align:center}.side-metrics{gap:8px}.mini-metric{padding:10px}.summary-card{padding:17px 15px;column-gap:12px}.big-stat-value{font-size:24px}.quality-grid{grid-template-columns:1fr;gap:9px}.quality-card{min-height:unset;padding:15px}.quality-desc{max-width:300px}.detail-grid,.bottom-grid{grid-template-columns:1fr}.section{margin-top:23px}.section-head{align-items:flex-start;flex-direction:column;gap:6px}.foot{flex-direction:column;align-items:flex-start;padding-bottom:25px}.diag-list{gap:8px}.detail-card,.info-card{padding:16px}.chart-wrap{height:120px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="PULSE Speedtest ana sayfa">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+      <span><span class="brand-name">PULSE</span><span class="brand-sub">NETWORK PERFORMANCE</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Ana menü"><a href="#test">Hız Testi</a><a href="#quality">Bağlantı Kalitesi</a><a href="#details">Detaylı Analiz</a></nav>
+    <div class="server-chip"><span class="dot"></span> Cloudflare Edge · Otomatik</div>
+  </div>
+</header>
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="eyebrow">INTERNET PERFORMANCE ANALYSIS</div>
+    <h1>Bağlantının gerçek <span class="gradient-text">gücünü keşfet.</span></h1>
+    <p>İndirme ve yükleme hızını, gecikmeni ve yük altındaki bağlantı kararlılığını tek testte analiz et. Oyun, yayın ve görüntülü görüşme performansını öğren.</p>
+  </section>
+
+  <section id="test" class="test-shell" aria-label="İnternet hız testi">
+    <div class="card main-card">
+      <div class="card-head"><div class="section-kicker">PULSE / SPEED ENGINE 01</div><div class="secure-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> ŞİFRELİ TEST</div></div>
+      <div class="test-content">
+        <div class="gauge-wrap">
+          <div class="gauge" aria-label="Canlı hız göstergesi">
+            <svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="gaugeGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#55dce5"/><stop offset="100%" stop-color="#7994ff"/></linearGradient></defs><circle class="gauge-track" cx="110" cy="110" r="100"/><circle id="gaugeArc" class="gauge-progress" cx="110" cy="110" r="100"/></svg>
+            <div class="gauge-inner"><div id="gaugeLabel" class="gauge-label">İNDİRME HIZI</div><div id="gaugeNumber" class="gauge-number">0.0</div><div class="gauge-unit">Mbps</div><div id="gaugeCaption" class="gauge-caption">Teste başlamak için hazır</div></div>
+          </div>
+        </div>
+        <div class="test-info">
+          <div class="test-status"><span class="status-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13h4l3-9 4 16 3-7h2"/></svg></span><div><div id="statusTitle">Bağlantın test edilmeye hazır</div><div id="statusSub" class="stage-text">Gerçek zamanlı ağ analizi</div></div></div>
+          <div class="phase-list">
+            <div class="phase" data-phase="latency"><i class="phase-bullet"></i> Gecikme ölçümü</div>
+            <div class="phase" data-phase="download"><i class="phase-bullet"></i> İndirme testi</div>
+            <div class="phase" data-phase="upload"><i class="phase-bullet"></i> Yükleme testi</div>
+            <div class="phase" data-phase="finish"><i class="phase-bullet"></i> Sonuç analizi</div>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          <div class="action-row"><button id="startBtn" class="primary-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg><span>Hız Testini Başlat</span></button></div>
+          <div class="helper">En doğru sonuç için indirme yapan uygulamaları kapat ve testi aynı ağda tekrarla.</div>
+          <div class="side-metrics">
+            <div class="mini-metric"><div class="mini-label">İşlem süresi</div><div id="durationValue" class="mini-value">—<span class="mini-unit">sn</span></div></div>
+            <div class="mini-metric"><div class="mini-label">Test noktası</div><div class="mini-value" style="font-size:15px;margin-top:9px">Cloudflare<span class="mini-unit">Edge</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card summary-card">
+      <div class="summary-head"><h2>Bağlantı Sonuçları</h2><div class="live-label"><span class="dot"></span><span id="resultState">HAZIR</span></div></div>
+      <div class="big-stat"><div class="big-stat-top"><div class="big-stat-name"><span class="metric-icon down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m-5-5 5 5 5-5M5 21h14"/></svg></span>İndirme hızı</div><div id="downloadValue" class="big-stat-value">—<span>Mbps</span></div></div><div class="stat-note">Sunucudan cihazına veri aktarımı</div></div>
+      <div class="big-stat"><div class="big-stat-top"><div class="big-stat-name"><span class="metric-icon up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V8m-5 5 5-5 5 5M5 3h14"/></svg></span>Yükleme hızı</div><div id="uploadValue" class="big-stat-value">—<span>Mbps</span></div></div><div class="stat-note">Cihazından sunucuya veri aktarımı</div></div>
+      <div class="big-stat"><div class="big-stat-top"><div class="big-stat-name"><span class="metric-icon ping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>Ping / Gecikme</div><div id="pingValue" class="big-stat-value">—<span>ms</span></div></div><div class="stat-note">Boşta ölçülen ortanca HTTP gecikmesi</div></div>
+      <div class="big-stat"><div class="big-stat-top"><div class="big-stat-name"><span class="metric-icon jitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16h4l3-8 4 11 3-7h4"/></svg></span>Jitter</div><div id="jitterValue" class="big-stat-value">—<span>ms</span></div></div><div class="stat-note">Ardışık gecikme ölçümleri arasındaki değişim</div></div>
+    </aside>
+  </section>
+
+  <section id="quality" class="section">
+    <div class="section-head"><div><h2>Kullanım Senaryolarına Göre Kalite</h2><p>Ölçülen hız, gecikme ve kararlılık verilerinden hesaplanan tahmini puanlar.</p></div><div class="section-note">0–100 · Yüksek puan daha iyi</div></div>
+    <div class="quality-grid">
+      <article class="quality-card"><div class="quality-top"><div class="quality-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h4m-2-2v4m7-3h.01M18 12h.01M7 18l-3 2v-5a8 8 0 1 1 3 3Z"/></svg>Çevrim içi oyun</div><div id="gameScore" class="score">—<small>/100</small></div></div><div id="gameTag" class="quality-tag">Henüz test edilmedi</div><div class="quality-bar"><span id="gameBar"></span></div><div id="gameDesc" class="quality-desc">Oyun performansında ping ve jitter özellikle önemlidir.</div></article>
+      <article class="quality-card"><div class="quality-top"><div class="quality-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>Video / 4K yayın</div><div id="streamScore" class="score">—<small>/100</small></div></div><div id="streamTag" class="quality-tag">Henüz test edilmedi</div><div class="quality-bar"><span id="streamBar"></span></div><div id="streamDesc" class="quality-desc">Kesintisiz yayın için indirme kapasitesi ve kararlılık değerlendirilir.</div></article>
+      <article class="quality-card"><div class="quality-top"><div class="quality-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 10 3 2-3 2m5 0h3"/><path d="M8 5V3m8 2V3"/></svg>Görüntülü görüşme</div><div id="callScore" class="score">—<small>/100</small></div></div><div id="callTag" class="quality-tag">Henüz test edilmedi</div><div class="quality-bar"><span id="callBar"></span></div><div id="callDesc" class="quality-desc">Çift yönlü ses ve görüntü aktarımına uygunluk değerlendirilir.</div></article>
+    </div>
+  </section>
+
+  <section id="details" class="section">
+    <div class="section-head"><div><h2>Detaylı Ağ Analizi</h2><p>Bağlantının boşta ve veri aktarımı sırasındaki davranışı.</p></div></div>
+    <div class="detail-grid">
+      <article class="detail-card"><h3>Gecikme Karşılaştırması</h3><div class="chart-wrap"><canvas id="latencyChart" aria-label="Gecikme ölçümleri grafiği"></canvas></div><div class="chart-legend"><span class="legend"><i class="idle"></i>Boşta</span><span class="legend"><i class="download"></i>İndirme sırasında</span><span class="legend"><i class="upload"></i>Yükleme sırasında</span></div></article>
+      <article class="detail-card"><h3>Gecikme ve Kararlılık</h3><div class="diag-list">
+        <div class="diag"><div class="diag-label">Boşta ping</div><div id="idleLatency" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">Normal kullanım gecikmesi</div></div>
+        <div class="diag"><div class="diag-label">İndirme gecikmesi</div><div id="downLatency" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">İndirme yükü altındaki ping</div></div>
+        <div class="diag"><div class="diag-label">Yükleme gecikmesi</div><div id="upLatency" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">Yükleme yükü altındaki ping</div></div>
+        <div class="diag"><div class="diag-label">Bufferbloat</div><div id="bufferbloat" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">Yük altındaki ek gecikme</div></div>
+        <div class="diag"><div class="diag-label">Boşta jitter</div><div id="idleJitter" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">Gecikme dalgalanması</div></div>
+        <div class="diag"><div class="diag-label">En düşük ping</div><div id="minLatency" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">Boşta ölçümlerin minimumu</div></div>
+        <div class="diag"><div class="diag-label">En yüksek ping</div><div id="maxLatency" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">Boşta ölçümlerin maksimumu</div></div>
+        <div class="diag"><div class="diag-label">İndirme jitter</div><div id="downJitter" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">İndirme yükü altındaki dalgalanma</div></div>
+        <div class="diag"><div class="diag-label">Yükleme jitter</div><div id="upJitter" class="diag-val">—<span class="diag-unit">ms</span></div><div class="diag-foot">Yükleme yükü altındaki dalgalanma</div></div>
+        <div class="diag"><div class="diag-label">Paket kaybı</div><div id="packetLoss" class="diag-val" style="font-size:15px">Ölçülmedi</div><div class="diag-foot">UDP/TURN testi yapılandırılmadı</div></div>
+      </div></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Bağlantı Bilgileri ve Test Geçmişi</h2><p>Tarayıcının sağlayabildiği bağlantı bilgileri ve bu cihazdaki son ölçümler.</p></div><div class="tools-row"><button id="copyBtn" class="ghost-btn" disabled>Raporu kopyala</button><button id="downloadReportBtn" class="ghost-btn" disabled>JSON indir</button></div></div>
+    <div class="bottom-grid">
+      <article class="info-card"><h3>Bağlantı ortamı</h3>
+        <div class="info-row"><span>Tarayıcı bağlantı türü</span><span id="connType">Tarayıcı bilgisi yok</span></div>
+        <div class="info-row"><span>Tarayıcı tahmini indirme</span><span id="connDown">—</span></div>
+        <div class="info-row"><span>Tarayıcı tahmini RTT</span><span id="connRtt">—</span></div>
+        <div class="info-row"><span>Test ağı</span><span>Cloudflare Global Edge</span></div>
+        <div class="info-row"><span>Ölçüm yöntemi</span><span>HTTP gerçek veri aktarımı</span></div>
+      </article>
+      <article class="info-card"><h3>Son testler</h3><div id="historyList" class="history-empty">Henüz tamamlanmış test yok. İlk ölçümünü yaptığında sonuçların burada saklanır.</div></article>
+    </div>
+  </section>
+
+  <div class="notice"><strong>Ölçüm hakkında:</strong> Test, indirme/yükleme ve gecikme ölçümleri için Cloudflare’ın global uç ağını kullanır. Sonuçlar test sunucusuna olan bağlantıyı gösterir; farklı oyun sunucularında veya yayın platformlarında gecikme değişebilir. Paket kaybı, bu tek dosyalık kurulumda UDP/TURN kimlik bilgileri olmadığı için ölçülmez. Cloudflare, test tamamlandığında ölçüm sonuçlarını internet kalitesi içgörüleri için toplu olarak işleyebilir.</div>
+  <footer class="foot"><div><div class="foot-brand">PULSE / NETWORK PERFORMANCE</div><div style="margin-top:5px">Bağlantının performansını verilerle keşfet.</div></div><div>Tek sayfalık statik arayüz · <a href="https://github.com/cloudflare/speedtest" target="_blank" rel="noopener noreferrer">Ölçüm motoru bilgisi</a></div></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+const MODULE_URL = 'https://cdn.jsdelivr.net/npm/@cloudflare/speedtest@1.17.0/dist/speedtest.js';
+const HISTORY_KEY = 'pulse_speedtest_history_v1';
+const $ = (id) => document.getElementById(id);
+let engine = null;
+let running = false;
+let currentReport = null;
+let startedAt = 0;
+let activePhase = '';
+let lastToastTimer = null;
+let lastResults = null;
+let volatileHistory = [];
+
+const fmt = (value, digits = 1) => Number.isFinite(value) ? value.toFixed(digits) : '—';
+const safe = (obj, method) => { try { return obj && typeof obj[method] === 'function' ? obj[method]() : null; } catch (_) { return null; } };
+const valid = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+const cleanArray = (arr) => Array.isArray(arr) ? arr.map(v => typeof v === 'number' ? v : (v && typeof v === 'object' ? (v.latency ?? v.value ?? v.ping) : NaN)).filter(Number.isFinite) : [];
+const median = (arr) => { const a = [...arr].sort((x,y)=>x-y); if (!a.length) return null; const m = Math.floor(a.length/2); return a.length % 2 ? a[m] : (a[m-1]+a[m])/2; };
+const average = (arr) => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
+
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+  clearTimeout(lastToastTimer);
+  lastToastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
+}
+function setGauge(value, label = 'İNDİRME HIZI', caption = 'Ölçüm sonucu') {
+  const num = valid(value) ? value : 0;
+  $('gaugeNumber').textContent = fmt(num, 1);
+  $('gaugeLabel').textContent = label;
+  $('gaugeCaption').textContent = caption;
+  const ratio = Math.min(1, Math.log10(1 + num) / Math.log10(1001));
+  $('gaugeArc').style.strokeDashoffset = String(628.3 * (1-ratio));
+}
+function setPhase(phase, title, subtitle, progress) {
+  activePhase = phase;
+  $('statusTitle').textContent = title;
+  $('statusSub').textContent = subtitle;
+  $('progressBar').style.width = `${progress}%`;
+  const order = ['latency','download','upload','finish'];
+  document.querySelectorAll('.phase').forEach(el => {
+    const p = el.dataset.phase;
+    el.classList.toggle('active', p === phase);
+    el.classList.toggle('done', order.indexOf(p) < order.indexOf(phase));
+  });
+}
+function setMetric(id, value, unit, digits=1) {
+  $(id).innerHTML = `${valid(value) ? fmt(value,digits) : '—'}<span>${unit}</span>`;
+}
+function valueText(id, value, unit='ms', digits=1) {
+  $(id).innerHTML = `${valid(value) ? fmt(value,digits) : '—'}<span class="diag-unit">${unit}</span>`;
+}
+function getSnapshot(results) {
+  const downBps = safe(results, 'getDownloadBandwidth');
+  const upBps = safe(results, 'getUploadBandwidth');
+  const idlePoints = cleanArray(safe(results, 'getUnloadedLatencyPoints'));
+  const downPoints = cleanArray(safe(results, 'getDownLoadedLatencyPoints'));
+  const upPoints = cleanArray(safe(results, 'getUpLoadedLatencyPoints'));
+  return {
+    download: valid(downBps) ? downBps / 1e6 : null,
+    upload: valid(upBps) ? upBps / 1e6 : null,
+    ping: safe(results, 'getUnloadedLatency'),
+    jitter: safe(results, 'getUnloadedJitter'),
+    downLatency: safe(results, 'getDownLoadedLatency'),
+    downJitter: safe(results, 'getDownLoadedJitter'),
+    upLatency: safe(results, 'getUpLoadedLatency'),
+    upJitter: safe(results, 'getUpLoadedJitter'),
+    idlePoints, downPoints, upPoints,
+    duration: safe(results, 'getTotalDurationMs')
+  };
+}
+function updateLive(snapshot) {
+  setMetric('downloadValue', snapshot.download, 'Mbps');
+  setMetric('uploadValue', snapshot.upload, 'Mbps');
+  setMetric('pingValue', snapshot.ping, 'ms');
+  setMetric('jitterValue', snapshot.jitter, 'ms');
+  if (activePhase === 'upload' && valid(snapshot.upload)) setGauge(snapshot.upload, 'YÜKLEME HIZI', 'Yükleme ölçülüyor');
+  else if (valid(snapshot.download)) setGauge(snapshot.download, 'İNDİRME HIZI', activePhase === 'download' ? 'İndirme ölçülüyor' : 'Canlı ölçüm');
+  valueText('idleLatency', snapshot.ping);
+  valueText('downLatency', snapshot.downLatency);
+  valueText('upLatency', snapshot.upLatency);
+  valueText('idleJitter', snapshot.jitter);
+  valueText('minLatency', snapshot.idlePoints.length ? Math.min(...snapshot.idlePoints) : null);
+  valueText('maxLatency', snapshot.idlePoints.length ? Math.max(...snapshot.idlePoints) : null);
+  valueText('downJitter', snapshot.downJitter);
+  valueText('upJitter', snapshot.upJitter);
+  const loaded = [snapshot.downLatency, snapshot.upLatency].filter(valid);
+  const bb = valid(snapshot.ping) && loaded.length ? Math.max(0, Math.max(...loaded)-snapshot.ping) : null;
+  valueText('bufferbloat', bb);
+  drawLatencyChart(snapshot);
+}
+function scoreFromThreshold(value, thresholds) {
+  if (!valid(value)) return null;
+  for (const [limit,score] of thresholds) if (value <= limit) return score;
+  return thresholds[thresholds.length-1][1];
+}
+function bandwidthScore(value, points) {
+  if (!valid(value)) return null;
+  for (const [minimum,score] of points) if (value >= minimum) return score;
+  return 15;
+}
+function weightedScore(parts) {
+  const usable = parts.filter(p => valid(p[0]));
+  if (!usable.length) return null;
+  const total = usable.reduce((s,p)=>s+p[1],0);
+  return Math.round(usable.reduce((s,p)=>s+p[0]*p[1],0)/total);
+}
+function scoreLabel(score) {
+  if (!valid(score)) return ['Henüz test edilmedi',''];
+  if (score >= 85) return ['Çok iyi','good'];
+  if (score >= 70) return ['İyi','good'];
+  if (score >= 50) return ['Orta','mid'];
+  if (score >= 30) return ['Zayıf','mid'];
+  return ['Yetersiz','bad'];
+}
+function renderQuality(s) {
+  const ping = scoreFromThreshold(s.ping, [[20,100],[35,90],[50,78],[80,60],[120,40],[180,20],[Infinity,5]]);
+  const jitter = scoreFromThreshold(s.jitter, [[5,100],[10,90],[20,72],[30,50],[50,25],[Infinity,5]]);
+  const worstLoaded = [s.downLatency,s.upLatency].filter(valid).length ? Math.max(...[s.downLatency,s.upLatency].filter(valid)) : s.ping;
+  const loaded = scoreFromThreshold(worstLoaded, [[30,100],[50,90],[80,75],[120,55],[180,30],[Infinity,5]]);
+  const gameDown = bandwidthScore(s.download, [[25,100],[10,85],[5,65],[2,40],[0.5,25]]);
+  const gameUp = bandwidthScore(s.upload, [[5,100],[2,85],[1,65],[0.3,40],[0.1,25]]);
+  const game = weightedScore([[ping,0.38],[jitter,0.30],[loaded,0.20],[gameDown,0.07],[gameUp,0.05]]);
+  const stream = weightedScore([[bandwidthScore(s.download,[[50,100],[25,92],[15,80],[8,65],[5,48],[2,25],[0.5,10]]),0.78],[ping,0.08],[loaded,0.14]]);
+  const call = weightedScore([[bandwidthScore(s.download,[[15,100],[8,88],[4,70],[2,45],[0.5,20]]),0.25],[bandwidthScore(s.upload,[[8,100],[4,88],[2,70],[1,48],[0.3,20]]),0.30],[ping,0.20],[jitter,0.15],[loaded,0.10]]);
+  renderOneScore('game',game,'Oyun için gecikme ve dalgalanma en belirleyici etkenlerdir.');
+  renderOneScore('stream',stream,'İndirme kapasitesi ve yük altında bağlantı kararlılığı öne çıkar.');
+  renderOneScore('call',call,'İndirme ve yükleme dengesi, ping ve jitter birlikte değerlendirilir.');
+}
+function renderOneScore(prefix, score, description) {
+  $(prefix+'Score').innerHTML = `${valid(score) ? score : '—'}<small>/100</small>`;
+  const [label,cls] = scoreLabel(score);
+  $(prefix+'Tag').textContent = label;
+  $(prefix+'Tag').className = `quality-tag ${cls}`;
+  $(prefix+'Bar').style.width = `${valid(score) ? score : 0}%`;
+  $(prefix+'Desc').textContent = description;
+}
+function drawLatencyChart(s) {
+  const canvas = $('latencyChart');
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(rect.width*dpr); canvas.height = Math.round(rect.height*dpr);
+  const ctx = canvas.getContext('2d'); ctx.scale(dpr,dpr);
+  const w=rect.width,h=rect.height,pad={l:26,r:8,t:9,b:18};
+  const groups=[{v:s.idlePoints||[],c:'#5bd8e6'},{v:s.downPoints||[],c:'#7895ff'},{v:s.upPoints||[],c:'#6de0ad'}];
+  const all=groups.flatMap(g=>g.v).filter(Number.isFinite);
+  ctx.clearRect(0,0,w,h);
+  ctx.font='9px system-ui'; ctx.fillStyle='#72839a'; ctx.strokeStyle='rgba(148,163,184,.12)'; ctx.lineWidth=1;
+  const max=Math.max(50,...all)*1.18;
+  for(let i=0;i<4;i++){const y=pad.t+(h-pad.t-pad.b)*i/3;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(`${Math.round(max*(1-i/3))}`,1,y+3)}
+  groups.forEach(g=>{if(!g.v.length)return;ctx.beginPath();g.v.forEach((v,i)=>{const x=pad.l+(w-pad.l-pad.r)*(g.v.length===1?.5:i/(g.v.length-1));const y=pad.t+(h-pad.t-pad.b)*(1-v/max);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle=g.c;ctx.lineWidth=2;ctx.stroke();g.v.forEach((v,i)=>{const x=pad.l+(w-pad.l-pad.r)*(g.v.length===1?.5:i/(g.v.length-1));const y=pad.t+(h-pad.t-pad.b)*(1-v/max);ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle=g.c;ctx.fill()})});
+  ctx.fillStyle='#72839a';ctx.fillText('ms',pad.l,h-2);
+}
+function makeReport(s) {
+  const loaded=[s.downLatency,s.upLatency].filter(valid);
+  return {
+    product:'PULSE Speedtest', testedAt:new Date().toISOString(), testNetwork:'Cloudflare Global Edge',
+    downloadMbps:s.download, uploadMbps:s.upload, idlePingMs:s.ping, idleJitterMs:s.jitter,
+    downloadLoadedLatencyMs:s.downLatency, downloadLoadedJitterMs:s.downJitter,
+    uploadLoadedLatencyMs:s.upLatency, uploadLoadedJitterMs:s.upJitter,
+    bufferbloatMs:valid(s.ping)&&loaded.length?Math.max(0,Math.max(...loaded)-s.ping):null,
+    packetLoss:'not_measured_turn_credentials_required', durationMs:s.duration,
+    note:'Quality scores are indicative estimates, not a guarantee of performance on every game or platform.'
+  };
+}
+function renderFinished(s) {
+  lastResults = s;
+  updateLive(s);
+  renderQuality(s);
+  $('durationValue').innerHTML = `${valid(s.duration)?fmt(s.duration/1000,1):'—'}<span class="mini-unit">sn</span>`;
+  $('resultState').textContent = 'TAMAMLANDI';
+  $('statusTitle').textContent = 'Test başarıyla tamamlandı';
+  $('statusSub').textContent = 'Bağlantı performansın analiz edildi';
+  $('progressBar').style.width='100%';
+  document.querySelectorAll('.phase').forEach(el=>{el.classList.remove('active');el.classList.add('done')});
+  setGauge(s.download, 'İNDİRME HIZI', 'Son ölçüm sonucu');
+  currentReport = makeReport(s);
+  $('copyBtn').disabled=false; $('downloadReportBtn').disabled=false;
+  saveHistory(currentReport);
+}
+function setRunningUi() {
+  running = true; $('startBtn').disabled = true; $('startBtn').innerHTML = '<span>Test devam ediyor…</span>';
+  $('resultState').textContent='ÖLÇÜLÜYOR';
+  $('durationValue').innerHTML='…<span class="mini-unit">sn</span>';
+}
+function setReadyUi() {
+  running=false;$('startBtn').disabled=false;
+  $('startBtn').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg><span>Tekrar Test Et</span>';
+}
+async function startTest() {
+  if (running) return;
+  $('copyBtn').disabled=true; $('downloadReportBtn').disabled=true;
+  currentReport=null; lastResults=null; startedAt=performance.now();
+  setGauge(0,'BAĞLANTI TESTİ','Ölçüm başlatılıyor');
+  ['downloadValue','uploadValue','pingValue','jitterValue'].forEach(id=>setMetric(id,null,id==='downloadValue'||id==='uploadValue'?'Mbps':'ms'));
+  ['game','stream','call'].forEach(p=>renderOneScore(p,null,''));
+  $('resultState').textContent='BAŞLATILIYOR';
+  setPhase('latency','Bağlantı kontrol ediliyor','Sunucuya ilk gecikme ölçümü gönderiliyor',8);
+  setRunningUi();
+  try {
+    const {default: SpeedTest} = await import(MODULE_URL);
+    const config = {
+      autoStart:false,
+      measurements:[
+        {type:'latency',numPackets:1},
+        {type:'download',bytes:100000,count:1,bypassMinDuration:true},
+        {type:'latency',numPackets:12},
+        {type:'download',bytes:1000000,count:4},
+        {type:'upload',bytes:100000,count:4},
+        {type:'download',bytes:5000000,count:2},
+        {type:'upload',bytes:1000000,count:3},
+        {type:'upload',bytes:5000000,count:1}
+      ],
+      measureDownloadLoadedLatency:true,
+      measureUploadLoadedLatency:true,
+      loadedLatencyThrottle:400,
+      bandwidthFinishRequestDuration:850,
+      abortRequestDuration:15000,
+      abortTestDuration:65000
+    };
+    engine = new SpeedTest(config);
+    engine.onRunningChange = (isRunning) => {
+      if (isRunning) { setRunningUi(); }
+    };
+    engine.onResultsChange = (info={}) => {
+      const type = String(info.type || '');
+      let phase='latency', title='Gecikme ölçülüyor', sub='Bağlantı yanıt süreleri analiz ediliyor', progress=18;
+      if (type.toLowerCase().includes('download')) { phase='download';title='İndirme hızı ölçülüyor';sub='Sunucudan cihaza veri aktarılıyor';progress=52; }
+      else if (type.toLowerCase().includes('upload')) { phase='upload';title='Yükleme hızı ölçülüyor';sub='Cihazdan sunucuya veri aktarılıyor';progress=79; }
+      else if (type.toLowerCase().includes('latency')) { phase='latency';title='Gecikme ölçülüyor';sub='Ping ve jitter örnekleri toplanıyor';progress=25; }
+      setPhase(phase,title,sub,progress);
+      const s=getSnapshot(engine.results);
+      updateLive(s);
+      $('resultState').textContent='ÖLÇÜLÜYOR';
+    };
+    engine.onError = (error, status) => {
+      console.warn('PULSE measurement warning:', error, status);
+      $('statusSub').textContent = 'Bazı ölçüm istekleri tekrarlanıyor; test devam ediyor';
+    };
+    engine.onFinish = (results) => {
+      const s=getSnapshot(results);
+      if (!valid(s.duration)) s.duration=performance.now()-startedAt;
+      renderFinished(s);
+      setReadyUi();
+    };
+    engine.play();
+  } catch (error) {
+    console.error(error);
+    setReadyUi();
+    $('resultState').textContent='HATA';
+    $('statusTitle').textContent='Test motoru yüklenemedi';
+    $('statusSub').textContent='İnternet bağlantını ve CDN erişimini kontrol edip yeniden dene';
+    $('progressBar').style.width='0%';
+    toast('Ölçüm motoru yüklenemedi. Bağlantını kontrol et.');
+  }
+}
+function loadHistory() {
+  return volatileHistory;
+}
+function saveHistory(report) {
+  const history=loadHistory();
+  history.unshift(report);
+  volatileHistory = history.slice(0,5);
+  // History is intentionally memory-only; it disappears when the page closes.
+  renderHistory();
+}
+function renderHistory() {
+  const list=$('historyList'), history=loadHistory();
+  if(!history.length){list.className='history-empty';list.textContent='Henüz tamamlanmış test yok. İlk ölçümünü yaptığında sonuçların burada saklanır.';return;}
+  list.className='';
+  list.innerHTML=history.map(item=>{
+    const date=new Date(item.testedAt);
+    const when=Number.isNaN(date.getTime())?'Önceki test':date.toLocaleString('tr-TR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    return `<div class="history-item"><div class="history-time">${when}</div><div class="history-speeds"><b>↓ ${valid(item.downloadMbps)?fmt(item.downloadMbps,1):'—'}</b><b>↑ ${valid(item.uploadMbps)?fmt(item.uploadMbps,1):'—'}</b></div></div>`;
+  }).join('');
+}
+function reportText(report) {
+  return [
+    'PULSE SPEEDTEST — SONUÇ RAPORU',
+    `Tarih: ${new Date(report.testedAt).toLocaleString('tr-TR')}`,
+    `İndirme: ${valid(report.downloadMbps)?fmt(report.downloadMbps,2)+' Mbps':'Ölçülemedi'}`,
+    `Yükleme: ${valid(report.uploadMbps)?fmt(report.uploadMbps,2)+' Mbps':'Ölçülemedi'}`,
+    `Ping: ${valid(report.idlePingMs)?fmt(report.idlePingMs,2)+' ms':'Ölçülemedi'}`,
+    `Jitter: ${valid(report.idleJitterMs)?fmt(report.idleJitterMs,2)+' ms':'Ölçülemedi'}`,
+    `İndirme yüklü gecikme: ${valid(report.downloadLoadedLatencyMs)?fmt(report.downloadLoadedLatencyMs,2)+' ms':'Ölçülemedi'}`,
+    `Yükleme yüklü gecikme: ${valid(report.uploadLoadedLatencyMs)?fmt(report.uploadLoadedLatencyMs,2)+' ms':'Ölçülemedi'}`,
+    `Bufferbloat: ${valid(report.bufferbloatMs)?fmt(report.bufferbloatMs,2)+' ms':'Ölçülemedi'}`,
+    'Paket kaybı: Ölçülmedi (UDP/TURN yapılandırması yok)',
+    'Test ağı: Cloudflare Global Edge'
+  ].join('\n');
+}
+async function copyReport() {
+  if(!currentReport)return;
+  try { await navigator.clipboard.writeText(reportText(currentReport)); toast('Test raporu panoya kopyalandı.'); }
+  catch (_) { toast('Panoya kopyalama desteklenmiyor.'); }
+}
+function downloadReport() {
+  if(!currentReport)return;
+  const blob=new Blob([JSON.stringify(currentReport,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`pulse-speedtest-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function connectionInfo() {
+  const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(!c){$('connType').textContent='Tarayıcı bilgisi yok';return;}
+  $('connType').textContent=c.effectiveType||c.type||'Belirtilmedi';
+  $('connDown').textContent=valid(c.downlink)?`${fmt(c.downlink,1)} Mbps (tahmini)`:'—';
+  $('connRtt').textContent=valid(c.rtt)?`${Math.round(c.rtt)} ms (tahmini)`:'—';
+}
+$('startBtn').addEventListener('click',startTest);
+$('copyBtn').addEventListener('click',copyReport);
+$('downloadReportBtn').addEventListener('click',downloadReport);
+window.addEventListener('resize',()=>{if(lastResults)drawLatencyChart(lastResults);});
+connectionInfo();renderHistory();
+</script>
+<script src="/assets/js/audit.js" defer></script></body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070c16">
+<meta name="description" content="QWEROSY V4 — dijital çalışma alanı, geliştirici araçları, mini oyunlar ve günlük dijital çalışma alanı.">
+<meta name="color-scheme" content="dark"><title>QWEROSY V4 — Digital Workspace</title>
+<link rel="stylesheet" href="assets/css/qwerosy-v4.css">
+</head>
+<body class="q-home-v4">
+<div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+<header class="v4-topbar" id="top"><div class="topbar-inner">
+  <a class="brand" href="./" aria-label="QWEROSY ana sayfa"><span class="brand-symbol">Q</span><span>QWEROSY<small>V4 · DIGITAL WORKSPACE</small></span></a>
+  <nav class="top-links" aria-label="Ana menü"><a href="#quick-launch">Hızlı erişim</a><a href="#category-cyber">Security Lab</a><a href="#category-games">Oyun merkezi</a><a href="privacy/">Gizlilik</a><a href="admin/">Yönetim</a></nav>
+  <div class="top-actions"><a class="top-cta" href="#projects">Çalışma alanını aç <span>↘</span></a><button class="icon-button menu-button" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="sidePanel"><span></span><span></span><span></span></button></div>
+</div></header>
+<aside class="side-panel" id="sidePanel" aria-hidden="true" inert>
+  <div class="side-panel-head"><a class="brand" href="./"><span class="brand-symbol">Q</span><span>QWEROSY<small>V4 NAVIGATION</small></span></a><button class="icon-button" id="panelClose" aria-label="Menüyü kapat">×</button></div>
+  <p class="eyebrow">WORKSPACE MENÜSÜ</p>
+  <a href="#quick-launch">Hızlı erişim <span>↗</span></a><a href="#projects">Tüm araçlar <span>↗</span></a><a href="#category-cyber">Siber güvenlik labı <span>↗</span></a><a href="#category-dev">Geliştirici masası <span>↗</span></a><a href="#category-games">Oyun merkezi <span>↗</span></a><a href="#category-general">Günlük araçlar <span>↗</span></a><a href="privacy/">Gizlilik merkezi <span>↗</span></a><a href="admin/">Yönetim paneli <span>↗</span></a>
+  <div class="side-panel-bottom"><p>Üret, keşfet ve oyun oyna.</p><a class="button button-primary" href="#quick-launch">Projeleri keşfet <span>↗</span></a><small>QWEROSY V4 · Tek merkez, çok araç.</small></div>
+</aside><button class="scrim" id="panelScrim" aria-label="Menüyü kapat" tabindex="-1"></button>
+<main class="workspace">
+<section class="welcome-hero" aria-labelledby="hero-title">
+  <div class="welcome-copy">
+    <p class="eyebrow"><span class="status-dot"></span> QWEROSY / RELEASE 4.0</p>
+    <h1 id="hero-title">Dijital istasyonun.<span>Kontrol sende.</span></h1>
+    <p>Siber güvenlik laboratuvarı, geliştirici masası, oyun alanı ve günlük yardımcılar tek bir profesyonel çalışma alanında. İhtiyacını seç, aracını aç, üretmeye başla.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#projects">Tüm araçları keşfet <span>↘</span></a><a class="button button-ghost" href="privacy/">Gizlilik ve veri kullanımı <span>↗</span></a></div>
+    <div class="hero-meta"><span><i></i> TARAYICI ODAKLI ARAÇLAR</span><span>STATIC HTML + JAVASCRIPT</span><span>V4.0</span></div>
+  </div>
+  <div class="hero-console" aria-label="Çalışma alanı kategorileri">
+    <div class="console-head"><span>QWEROSY / WORKSPACE MAP</span><span class="console-live"><i></i> READY TO USE</span></div>
+    <div class="console-map">
+      <div class="console-tile"><span>🛡️</span><strong>Security Lab</strong><small>DEFENSIVE · ANALYZE</small></div>
+      <div class="console-tile"><span>⌘</span><strong>Developer Desk</strong><small>BUILD · FORMAT · TEST</small></div>
+      <div class="console-tile"><span>🎮</span><strong>Arcade Zone</strong><small>PLAY · PRACTICE</small></div>
+      <div class="console-tile"><span>✦</span><strong>Daily Workspace</strong><small>FOCUS · ORGANIZE</small></div>
+    </div>
+    <div class="console-foot"><span>YOUR DIGITAL TOOLKIT</span><b>LOCAL-FIRST EXPERIENCE</b></div>
+  </div>
+</section>
+<section class="summary-strip" aria-label="Çalışma alanı özeti">
+  <div class="summary-card"><span class="summary-icon">▦</span><div><strong>29</strong><small>Görünen proje</small></div><p>Tek kütüphane</p></div>
+  <div class="summary-card"><span class="summary-icon">⌘</span><div><strong>05</strong><small>Ana kategori</small></div><p>Her ihtiyaca alan</p></div>
+  <div class="summary-card"><span class="summary-icon">⚡</span><div><strong>07</strong><small>Yeni V4 aracı</small></div><p>Güvenlik + üretim</p></div>
+  <div class="summary-card"><span class="summary-icon">◉</span><div><strong>01</strong><small>Çalışma alanı</small></div><p>Tarayıcında</p></div>
+</section>
+<section class="quick-launch" id="quick-launch">
+  <div class="section-heading"><div><p class="eyebrow">QUICK LAUNCH / HIZLI ERİŞİM</p><h2>En çok ihtiyaç duyacağın <span>merkezler.</span></h2><p class="section-intro">Sık kullanılan alanlara tek dokunuşla geç.</p></div></div>
+  <div class="quick-grid">
+    <a class="quick-card" href="passguard/"><div class="quick-top"><span class="quick-icon">🔐</span><span class="quick-open">↗</span></div><strong>PassGuard</strong><small>Parola güvenliği ve hash yardımcıları</small></a>
+    <a class="quick-card" href="urllogger/"><div class="quick-top"><span class="quick-icon">🌐</span><span class="quick-open">↗</span></div><strong>URLLogger</strong><small>Pasif alan adı ve bağlantı analizi</small></a>
+    <a class="quick-card" href="oyunlar/"><div class="quick-top"><span class="quick-icon">🎮</span><span class="quick-open">↗</span></div><strong>Oyun Merkezi</strong><small>Mini oyunlar ve yeni arcade modları</small></a>
+    <a class="quick-card" href="jsonstudio/"><div class="quick-top"><span class="quick-icon">{ }</span><span class="quick-open">↗</span></div><strong>JSON Studio</strong><small>Veri biçimlendir ve doğrula</small></a>
+  </div>
+</section>
+<section class="projects" id="projects">
+  <div class="section-heading"><div><p class="eyebrow">WORKSPACE LIBRARY / PROJE KÜTÜPHANESİ</p><h2>Aradığın araç <span>burada.</span></h2><p class="section-intro">Ara, kategori seç, favorilerine ekle veya son kullandıklarına dön. Bu tercihler yalnızca açık sayfa süresince tutulur.</p></div><div class="library-counter"><span class="counter-dot"></span><span id="visibleCount">29</span> / 29 GÖRÜNÜR</div></div>
+  <div class="tool-controls"><label class="searchbox"><span aria-hidden="true">⌕</span><input type="search" id="projectSearch" placeholder="Araç ara… (ör. parola, JWT, DNS, oyun, JSON)" autocomplete="off"><kbd>CTRL K</kbd></label><button type="button" class="filter-chip active" data-filter="all">Tümü</button><button type="button" class="filter-chip" data-filter="favorites">♥ Favorilerim</button></div>
+  <div class="category-filters" role="group" aria-label="Kategori filtresi"><button class="category-pill active" data-category-filter="all">Tüm kategoriler</button><button class="category-pill" data-category-filter="ai">Yapay Zeka</button><button class="category-pill" data-category-filter="cyber">Siber güvenlik araçları</button><button class="category-pill" data-category-filter="dev">Geliştirici araçları</button><button class="category-pill" data-category-filter="games">Oyun merkezi</button><button class="category-pill" data-category-filter="general">Genel araçlar</button></div>
+  <section class="recent-strip" id="recentWrap" hidden><div class="recent-head"><span class="eyebrow">SON KULLANILANLAR</span><button type="button" id="clearRecent">Geçmişi temizle</button></div><div class="recent-list" id="recentList"></div></section>
+  <div class="project-groups" id="projectGroups">
+      <section class="project-category" id="category-ai" data-category-section="ai">
+      <div class="category-heading"><div class="category-icon category-ai">✧</div><div class="category-title"><p class="eyebrow">AI WORKSPACE</p><h3>Yapay Zeka</h3><p>Qwerosy AI sohbet ve üretim merkezine geç.</p></div><span class="category-total">01</span><button class="collapse-button" type="button" aria-label="Kategoriyi daralt" aria-expanded="true">−</button></div>
+      <div class="project-grid" data-category-grid>
+              <article class="tool-card" data-card data-category="ai" data-slug="https://qwerosyai.xo.je/?i=1" data-search="yapay zeka yaz qwerosy aı ile sohbet et, fikir üret ve projelerini geliştir. qwerosy aı yapay zeka">
+          <a class="tool-card-main" href="https://qwerosyai.xo.je/?i=1" target="_blank" rel="noopener noreferrer" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🤖</span><span class="tool-tag">QWEROSY AI</span></div>
+            <h4>Yapay Zeka Yaz</h4><p>Qwerosy AI ile sohbet et, fikir üret ve projelerini geliştir.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+            </div>
+    </section>
+      <section class="project-category" id="category-cyber" data-category-section="cyber">
+      <div class="category-heading"><div class="category-icon category-cyber">⌘</div><div class="category-title"><p class="eyebrow">DEFENSIVE SECURITY LAB</p><h3>Siber güvenlik araçları</h3><p>Parola, token, DNS, HTTP başlıkları ve bağlantı analizi. Araçların çoğu cihazında çalışır.</p></div><span class="category-total">11</span><button class="collapse-button" type="button" aria-label="Kategoriyi daralt" aria-expanded="true">−</button></div>
+      <div class="project-grid" data-category-grid>
+              <article class="tool-card" data-card data-category="cyber" data-slug="urllogger" data-search="urllogger dns, http(s), tls ve güvenlik başlıklarını pasif olarak analiz et. analiz siber güvenlik araçları">
+          <a class="tool-card-main" href="urllogger/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🌐</span><span class="tool-tag">ANALİZ</span></div>
+            <h4>URLLogger</h4><p>DNS, HTTP(S), TLS ve güvenlik başlıklarını pasif olarak analiz et.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="passguard" data-search="passguard parola güvenliğini, hash biçimlerini ve cve kayıtlarını incele. güvenlik siber güvenlik araçları">
+          <a class="tool-card-main" href="passguard/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🔐</span><span class="tool-tag">GÜVENLİK</span></div>
+            <h4>PassGuard</h4><p>Parola güvenliğini, hash biçimlerini ve CVE kayıtlarını incele.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="cyberencoder" data-search="cyberencoder base64, hex, url, binary ve hash işlemlerini tarayıcıda yap. dönüştürücü siber güvenlik araçları">
+          <a class="tool-card-main" href="cyberencoder/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">⌘</span><span class="tool-tag">DÖNÜŞTÜRÜCÜ</span></div>
+            <h4>CyberEncoder</h4><p>Base64, Hex, URL, Binary ve hash işlemlerini tarayıcıda yap.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="subnetcalc" data-search="subnetcalc ıpv4, cıdr, alt ağ maskesi ve adres aralıklarını hesapla. ağ siber güvenlik araçları">
+          <a class="tool-card-main" href="subnetcalc/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">⌁</span><span class="tool-tag">AĞ</span></div>
+            <h4>SubnetCalc</h4><p>IPv4, CIDR, alt ağ maskesi ve adres aralıklarını hesapla.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="dnslookup" data-search="dns lookup a, aaaa, mx, ns, txt ve caa dns kayıtlarını görüntüle. dns siber güvenlik araçları">
+          <a class="tool-card-main" href="dnslookup/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🛰️</span><span class="tool-tag">DNS</span></div>
+            <h4>DNS Lookup</h4><p>A, AAAA, MX, NS, TXT ve CAA DNS kayıtlarını görüntüle.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="passgen" data-search="password lab kriptografik rastgelelikle güçlü parola üret ve yerel olarak değerlendir. parola siber güvenlik araçları">
+          <a class="tool-card-main" href="passgen/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🔑</span><span class="tool-tag">PAROLA</span></div>
+            <h4>Password Lab</h4><p>Kriptografik rastgelelikle güçlü parola üret ve yerel olarak değerlendir.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="jwt-inspector" data-search="jwt ınspector jwt başlığını, yükünü ve zaman bilgilerini çevrimdışı incele. token siber güvenlik araçları">
+          <a class="tool-card-main" href="jwt-inspector/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🧩</span><span class="tool-tag">TOKEN</span></div>
+            <h4>JWT Inspector</h4><p>JWT başlığını, yükünü ve zaman bilgilerini çevrimdışı incele.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="header-inspector" data-search="header ınspector http güvenlik başlıklarını yapıştırarak yerel analiz et. http siber güvenlik araçları">
+          <a class="tool-card-main" href="header-inspector/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🛡️</span><span class="tool-tag">HTTP</span></div>
+            <h4>Header Inspector</h4><p>HTTP güvenlik başlıklarını yapıştırarak yerel analiz et.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="url-check" data-search="url risk lens bağlantıdaki şüpheli işaretleri cihazında sezgisel olarak kontrol et. url analizi siber güvenlik araçları">
+          <a class="tool-card-main" href="url-check/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🔎</span><span class="tool-tag">URL ANALİZİ</span></div>
+            <h4>URL Risk Lens</h4><p>Bağlantıdaki şüpheli işaretleri cihazında sezgisel olarak kontrol et.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="hash-lab" data-search="hash lab metin veya dosya için sha-256, sha-384 ve sha-512 özeti üret. hash siber güvenlik araçları">
+          <a class="tool-card-main" href="hash-lab/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">#️⃣</span><span class="tool-tag">HASH</span></div>
+            <h4>Hash Lab</h4><p>Metin veya dosya için SHA-256, SHA-384 ve SHA-512 özeti üret.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="cyber" data-slug="https://drive.google.com/file/d/1uptXJpXTHfPr1nKcKaBz3Q-vI5iP3ZQf/view?usp=drive_link" data-search="qwerosy toolkit siber güvenlik eğitimi için terminal tabanlı yardımcı araç. harici siber güvenlik araçları">
+          <a class="tool-card-main" href="https://drive.google.com/file/d/1uptXJpXTHfPr1nKcKaBz3Q-vI5iP3ZQf/view?usp=drive_link" target="_blank" rel="noopener noreferrer" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🧰</span><span class="tool-tag">HARİCİ</span></div>
+            <h4>Qwerosy Toolkit</h4><p>Siber güvenlik eğitimi için terminal tabanlı yardımcı araç.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+            </div>
+    </section>
+      <section class="project-category" id="category-dev" data-category-section="dev">
+      <div class="category-heading"><div class="category-icon category-dev">{ }</div><div class="category-title"><p class="eyebrow">DEVELOPER WORKBENCH</p><h3>Geliştirici araçları</h3><p>Kod, veri, renk, zaman ve metin karşılaştırma yardımcıları.</p></div><span class="category-total">07</span><button class="collapse-button" type="button" aria-label="Kategoriyi daralt" aria-expanded="true">−</button></div>
+      <div class="project-grid" data-category-grid>
+              <article class="tool-card" data-card data-category="dev" data-slug="jsonstudio" data-search="json studio json verisini biçimlendir, küçült ve doğrula. geliştirici geliştirici araçları">
+          <a class="tool-card-main" href="jsonstudio/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">{ }</span><span class="tool-tag">GELİŞTİRİCİ</span></div>
+            <h4>JSON Studio</h4><p>JSON verisini biçimlendir, küçült ve doğrula.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="dev" data-slug="regextester" data-search="regex tester düzenli ifadeleri örnek metinler üzerinde güvenli biçimde dene. geliştirici geliştirici araçları">
+          <a class="tool-card-main" href="regextester/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">.*</span><span class="tool-tag">GELİŞTİRİCİ</span></div>
+            <h4>Regex Tester</h4><p>Düzenli ifadeleri örnek metinler üzerinde güvenli biçimde dene.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="dev" data-slug="colorstudio" data-search="color studio hex, rgb ve hsl renk kodlarını birbirine dönüştür. renk geliştirici araçları">
+          <a class="tool-card-main" href="colorstudio/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🎨</span><span class="tool-tag">RENK</span></div>
+            <h4>Color Studio</h4><p>HEX, RGB ve HSL renk kodlarını birbirine dönüştür.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="dev" data-slug="timestamp" data-search="timestamp converter unix timestamp ve tarih değerlerini dönüştür. zaman geliştirici araçları">
+          <a class="tool-card-main" href="timestamp/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">◷</span><span class="tool-tag">ZAMAN</span></div>
+            <h4>Timestamp Converter</h4><p>Unix timestamp ve tarih değerlerini dönüştür.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="dev" data-slug="diff-studio" data-search="diff studio iki metin veya kod sürümü arasındaki satır farklarını karşılaştır. karşılaştır geliştirici araçları">
+          <a class="tool-card-main" href="diff-studio/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">⇄</span><span class="tool-tag">KARŞILAŞTIR</span></div>
+            <h4>Diff Studio</h4><p>İki metin veya kod sürümü arasındaki satır farklarını karşılaştır.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="dev" data-slug="uuid-lab" data-search="uuıd lab uuıd v4 kimlikleri üret, toplu kopyala ve indir. üretici geliştirici araçları">
+          <a class="tool-card-main" href="uuid-lab/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🧬</span><span class="tool-tag">ÜRETİCİ</span></div>
+            <h4>UUID Lab</h4><p>UUID v4 kimlikleri üret, toplu kopyala ve indir.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="dev" data-slug="pulse" data-search="pulse hız testi, ping analizi, oyun performansı ve ağ teşhislerini kapsayan proje  geliştirici araçları">
+          <a class="tool-card-main" href="pulse/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">✦</span><span class="tool-tag">PROJE</span></div>
+            <h4>Pulse</h4><p>Hız testi, ping analizi, oyun performansı ve ağ teşhislerini kapsayan proje</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+            </div>
+    </section>
+      <section class="project-category" id="category-games" data-category-section="games">
+      <div class="category-heading"><div class="category-icon category-games">✧</div><div class="category-title"><p class="eyebrow">ARCADE ZONE</p><h3>Oyun merkezi</h3><p>Tarayıcıda çalışan mini oyunlar, bulmacalar ve refleks mücadeleleri.</p></div><span class="category-total">02</span><button class="collapse-button" type="button" aria-label="Kategoriyi daralt" aria-expanded="true">−</button></div>
+      <div class="project-grid" data-category-grid>
+              <article class="tool-card" data-card data-category="games" data-slug="oyunlar" data-search="oyun merkezi yılan, sudoku, mayın tarlası, 2048 ve daha fazla mini oyun. arcade oyun merkezi">
+          <a class="tool-card-main" href="oyunlar/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🎮</span><span class="tool-tag">ARCADE</span></div>
+            <h4>Oyun Merkezi</h4><p>Yılan, Sudoku, Mayın Tarlası, 2048 ve daha fazla mini oyun.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="games" data-slug="oyunlar/ekstra.html" data-search="arcade duo xox ve refleks testini tek sayfada oyna; rekorların cihazında saklansın. yeni oyunlar oyun merkezi">
+          <a class="tool-card-main" href="oyunlar/ekstra.html" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🕹️</span><span class="tool-tag">YENİ OYUNLAR</span></div>
+            <h4>Arcade Duo</h4><p>XOX ve refleks testini tek sayfada oyna; rekorların cihazında saklansın.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+            </div>
+    </section>
+      <section class="project-category" id="category-general" data-category-section="general">
+      <div class="category-heading"><div class="category-icon category-general">✦</div><div class="category-title"><p class="eyebrow">EVERYDAY TOOLS</p><h3>Genel araçlar</h3><p>Günlük işler, odaklanma ve pratik yardımcılar.</p></div><span class="category-total">08</span><button class="collapse-button" type="button" aria-label="Kategoriyi daralt" aria-expanded="true">−</button></div>
+      <div class="project-grid" data-category-grid>
+              <article class="tool-card" data-card data-category="general" data-slug="hesap-makinesi" data-search="hesap makinesi hızlı günlük hesaplamalar için sade bir hesap makinesi. araç genel araçlar">
+          <a class="tool-card-main" href="hesap-makinesi/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🧮</span><span class="tool-tag">ARAÇ</span></div>
+            <h4>Hesap Makinesi</h4><p>Hızlı günlük hesaplamalar için sade bir hesap makinesi.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="general" data-slug="qrstudio" data-search="qr studio metin veya bağlantını cihazından çıkarmadan qr koda dönüştür. üretici genel araçlar">
+          <a class="tool-card-main" href="qrstudio/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">▦</span><span class="tool-tag">ÜRETİCİ</span></div>
+            <h4>QR Studio</h4><p>Metin veya bağlantını cihazından çıkarmadan QR koda dönüştür.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="general" data-slug="pomodoro" data-search="odak zamanlayıcısı çalışma ve mola sürelerini düzenle; odağını koru. verimlilik genel araçlar">
+          <a class="tool-card-main" href="pomodoro/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">⏱️</span><span class="tool-tag">VERİMLİLİK</span></div>
+            <h4>Odak Zamanlayıcısı</h4><p>Çalışma ve mola sürelerini düzenle; odağını koru.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="general" data-slug="notepad" data-search="yerel not defteri notlarını bu tarayıcıda sakla, kopyala veya txt indir. notlar genel araçlar">
+          <a class="tool-card-main" href="notepad/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">📝</span><span class="tool-tag">NOTLAR</span></div>
+            <h4>Yerel Not Defteri</h4><p>Notlarını bu tarayıcıda sakla, kopyala veya TXT indir.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="general" data-slug="taskboard" data-search="görev listesi yapılacaklarını ekle, tamamla ve ilerlemeni takip et. planlama genel araçlar">
+          <a class="tool-card-main" href="taskboard/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">☑️</span><span class="tool-tag">PLANLAMA</span></div>
+            <h4>Görev Listesi</h4><p>Yapılacaklarını ekle, tamamla ve ilerlemeni takip et.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="general" data-slug="format-rehberi" data-search="dosya formatları rehberi json, csv, xml, yaml ve web dosyası türlerini öğren. rehber genel araçlar">
+          <a class="tool-card-main" href="format-rehberi/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">📚</span><span class="tool-tag">REHBER</span></div>
+            <h4>Dosya Formatları Rehberi</h4><p>JSON, CSV, XML, YAML ve web dosyası türlerini öğren.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="general" data-slug="son-hesap" data-search="olasılık laboratuvarı rastgele deneyleri simüle et ve teorik olasılıkla karşılaştır. eğitim genel araçlar">
+          <a class="tool-card-main" href="son-hesap/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">📊</span><span class="tool-tag">EĞİTİM</span></div>
+            <h4>Olasılık Laboratuvarı</h4><p>Rastgele deneyleri simüle et ve teorik olasılıkla karşılaştır.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+              <article class="tool-card" data-card data-category="general" data-slug="privacy" data-search="gizlilik merkezi araçların hangi verileri nasıl işlediğini öğren. bilgi genel araçlar">
+          <a class="tool-card-main" href="privacy/" data-project-link>
+            <div class="tool-card-top"><span class="tool-icon">🛡️</span><span class="tool-tag">BİLGİ</span></div>
+            <h4>Gizlilik Merkezi</h4><p>Araçların hangi verileri nasıl işlediğini öğren.</p><span class="tool-open">Aracı aç <b>↗</b></span>
+          </a><button class="favorite-button" type="button" data-favorite aria-label="Favorilere ekle" aria-pressed="false">♡</button>
+        </article>
+            </div>
+    </section>
+    </div>
+  <p class="no-results" id="noResults" hidden>Aramana uygun bir proje bulunamadı. Farklı bir kelime veya kategori deneyebilirsin.</p>
+</section>
+<section class="bottom-banner"><div><p class="eyebrow">QWEROSY / NEXT</p><h2>Çalışma alanını büyüt.</h2><p>Araçlarını keşfet, projelerini incele ve dijital çalışma alanını kullan.</p></div><a class="button button-primary" href="#quick-launch">Projeleri keşfet <span>↗</span></a></section>
+</main>
+<footer class="footer"><a class="footer-brand" href="./"><span class="brand-symbol">Q</span> QWEROSY V4</a><p>Siber güvenlik, üretim ve oyun aynı çalışma alanında.</p><div><a href="privacy/">Gizlilik</a><span>© 2026 QWEROSY</span></div></footer>
+<script src="assets/js/qwerosy.js" defer></script>
+<script src="/assets/js/audit.js" defer></script></body></html>

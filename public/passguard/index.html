@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>PassGuard - Şifre Güvenliği, Hash &amp; CVE Laboratuvarı</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { darkbg: '#080c14', darkcard: '#0f172a', darkborder: '#1e293b' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #080c14; color: #f1f5f9; font-family: 'Inter', sans-serif; min-height: 100vh; }
+        .gradient-text { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .pulse-glow { box-shadow: 0 0 25px rgba(59, 130, 246, 0.15); }
+        .cyber-grid { background-size: 30px 30px; background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px); }
+        .tab-btn { border-bottom: 2px solid transparent; }
+        .tab-btn.active { border-bottom: 2px solid #3b82f6; color: #60a5fa; background-color: rgba(59, 130, 246, 0.08); }
+        .seg-btn.active { background: rgba(59,130,246,.18); color: #93c5fd; border-color: rgba(59,130,246,.5); }
+        .field { width: 100%; background: rgba(15,23,42,.9); color: #f1f5f9; border: 1px solid rgba(51,65,85,.7); border-radius: .75rem; padding: .7rem .9rem; font-size: .9rem; }
+        .field:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+        .field::placeholder { color: #64748b; }
+        input[type=range] { accent-color: #3b82f6; width: 100%; }
+        input[type=checkbox] { accent-color: #3b82f6; width: 1rem; height: 1rem; }
+        .btn-primary { background: linear-gradient(90deg, #2563eb, #4f46e5); color: #fff; font-weight: 600; border-radius: .75rem; padding: .7rem 1.4rem; transition: all .15s; box-shadow: 0 8px 20px rgba(37,99,235,.25); }
+        .btn-primary:hover { filter: brightness(1.12); }
+        .btn-primary:active { transform: scale(.97); }
+        .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+        .btn-ghost { background: rgba(30,41,59,.8); border: 1px solid rgba(71,85,105,.5); color: #cbd5e1; border-radius: .6rem; padding: .35rem .7rem; font-size: .75rem; transition: all .15s; }
+        .btn-ghost:hover { background: rgba(51,65,85,.9); color: #fff; }
+        .out-row { background: rgba(8,12,20,.7); border: 1px solid rgba(51,65,85,.6); border-radius: .75rem; }
+        .meter-track { background: #1e293b; border-radius: 9999px; height: .6rem; overflow: hidden; }
+        .meter-bar { height: 100%; border-radius: 9999px; transition: width .25s ease, background-color .25s ease; }
+        .hidden-view { display: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #080c14; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        #toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; transition: all .25s; pointer-events: none; z-index: 100; }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+<link rel="stylesheet" href="../assets/css/tool-navigation.css">
+</head>
+<body class="cyber-grid flex flex-col justify-between min-h-screen">
+
+    <header class="border-b border-slate-800/80 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../" class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">PASS<span class="gradient-text">GUARD</span></span>
+                    <span class="text-[10px] block text-slate-400 font-mono -mt-1">ŞİFRE &amp; HASH &amp; CVE LAB v1.0</span>
+                </div>
+            </a>
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-2 h-2 mr-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Servis Aktif
+                </span>
+                <a href="#about" class="text-xs text-slate-400 hover:text-white transition-colors"><i class="fa-solid fa-circle-info mr-1"></i> Hakkında</a>
+                <a href="../" class="text-xs text-slate-400 hover:text-white transition-colors"><i class="fa-solid fa-house mr-1"></i> Ana Menü</a>
+            </div>
+        </div>
+    </header>
+
+<nav class="qtn-nav" aria-label="QWEROSY araçları arasında gezinme">
+  <div class="qtn-inner">
+    <a class="qtn-home" href="../" aria-label="QWEROSY ana menü"><span class="qtn-mark">Q</span><span>Ana Menü</span></a>
+    <span class="qtn-divider" aria-hidden="true"></span>
+    <div class="qtn-links"><a href="../urllogger/">URLLogger</a><a href="../passguard/" aria-current="page">PassGuard</a><a href="../cyberencoder/">CyberEncoder</a><a href="../dnslookup/">DNS Lookup</a><a href="../subnetcalc/">SubnetCalc</a><a href="../jsonstudio/">JSON Studio</a><a href="../regextester/">Regex Tester</a><a href="../colorstudio/">Color Studio</a><a href="../timestamp/">Timestamp</a><a href="../qrstudio/">QR Studio</a><a href="../hesap-makinesi/">Hesap Makinesi</a><a href="../notepad/">Not Defteri</a><a href="../taskboard/">Görevler</a><a href="../pomodoro/">Pomodoro</a><a href="../son-hesap/">Olasılık Lab.</a><a href="../format-rehberi/">Format Rehberi</a><a href="../oyunlar/">Mini Oyunlar</a><a href="../privacy/">Gizlilik</a></div>
+  </div>
+</nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
+                Şifre, Hash &amp; <span class="gradient-text">Zafiyet Analizi</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                Şifrenin güvenli olup olmadığını öğren, güçlü şifreler üret, hash değerleri oluştur ve CVE kayıtlarını Türkçe özetle çözümle.
+            </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto mb-6 text-xs text-emerald-300 font-mono border border-emerald-500/30 rounded-xl p-3 flex items-start gap-2">
+            <i class="fa-solid fa-lock mt-0.5"></i>
+            <span>Şifre denetimi, şifre üretimi, HashID ve SHA/MD5 hash işlemleri tarayıcında çalışır; yazdıkların sunucuya gönderilmez. Yalnızca bcrypt/Argon2id üretimi-doğrulaması ve CVE sorgusu Netlify Functions üzerinden işlenir; parola kaydedilmez.</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="max-w-5xl mx-auto mb-6">
+            <div class="glass-card rounded-2xl p-1.5 grid grid-cols-2 sm:grid-cols-5 gap-1.5" role="tablist">
+                <button type="button" class="tab-btn active px-3 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all" data-tab="check"><i class="fa-solid fa-user-shield mr-2"></i>Şifre Denetle</button>
+                <button type="button" class="tab-btn px-3 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all" data-tab="gen"><i class="fa-solid fa-key mr-2"></i>Şifre Üret</button>
+                <button type="button" class="tab-btn px-3 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all" data-tab="hash"><i class="fa-solid fa-hashtag mr-2"></i>Hash Üret</button>
+                <button type="button" class="tab-btn px-3 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all" data-tab="hashid"><i class="fa-solid fa-fingerprint mr-2"></i>HashID</button>
+                <button type="button" class="tab-btn px-3 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all" data-tab="cve"><i class="fa-solid fa-bug mr-2"></i>CVE Çözümle</button>
+            </div>
+        </div>
+
+        <!-- ============ TAB: CHECK ============ -->
+        <section id="tab-check" class="max-w-3xl mx-auto">
+            <div class="glass-card p-2 sm:p-3 rounded-2xl pulse-glow">
+                <div class="relative flex items-center">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500"><i class="fa-solid fa-lock text-lg"></i></div>
+                    <input id="pwInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="256"
+                        placeholder="Denetlemek istediğin şifreyi yaz"
+                        class="w-full pl-11 pr-14 py-3.5 bg-slate-900/90 text-slate-100 placeholder-slate-500 rounded-xl border border-slate-700/60 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm sm:text-base font-mono transition-all">
+                    <button type="button" id="pwToggle" class="absolute right-3 text-slate-400 hover:text-white px-2 py-1" aria-label="Şifreyi göster veya gizle"><i class="fa-solid fa-eye"></i></button>
+                </div>
+            </div>
+            <label class="flex items-center justify-center gap-2 mt-3 text-xs text-slate-400 cursor-pointer select-none">
+                <input type="checkbox" id="breachToggle" checked>
+                Veri sızıntısı kontrolü (Have I Been Pwned · yalnızca SHA-1 özetinin ilk 5 karakteri gönderilir)
+            </label>
+
+            <div id="checkEmpty" class="text-center text-slate-500 text-sm py-10"><i class="fa-solid fa-keyboard text-2xl mb-3 block"></i>Yazmaya başla, analiz anında görünsün.</div>
+
+            <div id="checkResult" class="hidden-view space-y-5 mt-6">
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                        <div>
+                            <div class="text-[11px] font-mono text-slate-500 uppercase">Sonuç</div>
+                            <div id="verdictTitle" class="text-2xl font-extrabold">-</div>
+                        </div>
+                        <div id="verdictBadge" class="px-3 py-1.5 rounded-full text-xs font-semibold border"></div>
+                    </div>
+                    <div class="meter-track"><div id="meterBar" class="meter-bar" style="width:0%"></div></div>
+                    <p id="verdictText" class="text-sm text-slate-300 mt-3 leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-mono text-slate-500">UZUNLUK</div><div id="stLen" class="text-xl font-bold mt-1">0</div></div>
+                    <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-mono text-slate-500">ENTROPİ</div><div id="stBits" class="text-xl font-bold mt-1">0 bit</div></div>
+                    <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-mono text-slate-500">KARAKTER HAVUZU</div><div id="stPool" class="text-xl font-bold mt-1">0</div></div>
+                    <div class="glass-card rounded-xl p-4"><div class="text-[11px] font-mono text-slate-500">PUAN</div><div id="stScore" class="text-xl font-bold mt-1">0/100</div></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="glass-card rounded-2xl p-5">
+                        <h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-clock mr-2 text-blue-400"></i>Tahmini kırılma süresi</h3>
+                        <div id="crackList" class="space-y-2 text-sm"></div>
+                        <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">Ortalama tahmin süreleridir; gerçek süre saldırganın donanımına ve şifrenin nasıl saklandığına göre değişir.</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-list-check mr-2 text-blue-400"></i>Kontrol listesi</h3>
+                        <ul id="checkList" class="space-y-2 text-sm"></ul>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-database mr-2 text-blue-400"></i>Veri sızıntısı durumu</h3>
+                    <div id="breachStatus" class="text-sm text-slate-300"></div>
+                </div>
+
+                <div id="tipsBox" class="glass-card rounded-2xl p-5 hidden-view">
+                    <h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-lightbulb mr-2 text-yellow-400"></i>Nasıl güçlendirirsin?</h3>
+                    <ul id="tipsList" class="space-y-2 text-sm text-slate-300 list-disc pl-5"></ul>
+                    <button type="button" id="goGen" class="btn-ghost mt-4"><i class="fa-solid fa-key mr-1"></i> Güçlü şifre üret</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TAB: GENERATE ============ -->
+        <section id="tab-gen" class="max-w-3xl mx-auto hidden-view">
+            <div class="glass-card rounded-2xl p-5 pulse-glow space-y-5">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" class="seg-btn active border border-slate-700/60 rounded-xl py-2.5 text-sm font-semibold text-slate-300" data-genmode="random"><i class="fa-solid fa-dice mr-2"></i>Rastgele şifre</button>
+                    <button type="button" class="seg-btn border border-slate-700/60 rounded-xl py-2.5 text-sm font-semibold text-slate-300" data-genmode="phrase"><i class="fa-solid fa-comment-dots mr-2"></i>Parola cümlesi</button>
+                </div>
+
+                <div id="genRandomOpts" class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-400 mb-1"><span>Uzunluk</span><span id="lenLabel" class="font-mono text-blue-300">20</span></div>
+                        <input type="range" id="genLen" min="8" max="64" value="20">
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm text-slate-300">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="gUpper" checked> Büyük harf</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="gLower" checked> Küçük harf</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="gDigit" checked> Rakam</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="gSymbol" checked> Sembol</label>
+                    </div>
+                    <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer"><input type="checkbox" id="gAmbig"> Karışan karakterleri çıkar (I, l, 1, O, 0, o)</label>
+                </div>
+
+                <div id="genPhraseOpts" class="space-y-4 hidden-view">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-400 mb-1"><span>Kelime sayısı</span><span id="wordsLabel" class="font-mono text-blue-300">5</span></div>
+                        <input type="range" id="genWords" min="3" max="10" value="5">
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3 text-sm text-slate-300">
+                        <label class="flex items-center gap-2">Ayraç
+                            <select id="genSep" class="field !w-auto !py-1.5">
+                                <option value="-">-</option><option value=".">.</option><option value="_">_</option><option value=" ">boşluk</option><option value="">yok</option>
+                            </select>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="gCap" checked> Her kelimenin baş harfi büyük</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="gNum" checked> Sona rastgele sayı ekle</label>
+                    </div>
+                </div>
+
+                <button type="button" id="genBtn" class="btn-primary w-full sm:w-auto"><i class="fa-solid fa-rotate mr-2"></i>Yeniden üret</button>
+            </div>
+
+            <div id="genResults" class="space-y-3 mt-5"></div>
+            <p class="text-[11px] text-slate-500 mt-4 leading-relaxed text-center">Şifreler tarayıcının güvenli rastgele sayı üreticisiyle (crypto.getRandomValues) oluşturulur; hiçbir yere gönderilmez veya kaydedilmez.</p>
+        </section>
+
+        <!-- ============ TAB: HASH ============ -->
+        <section id="tab-hash" class="max-w-4xl mx-auto hidden-view space-y-5">
+            <div class="glass-card rounded-2xl p-5 pulse-glow space-y-4">
+                <div>
+                    <label class="text-xs text-slate-400 block mb-1">Metin</label>
+                    <textarea id="hashText" rows="3" class="field font-mono" placeholder="Hash'lemek istediğin metin" maxlength="100000"></textarea>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">HMAC anahtarı (isteğe bağlı)</label>
+                        <input id="hashKey" type="text" class="field font-mono" placeholder="Boşsa düz hash üretilir" autocomplete="off">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-1">Çıktı biçimi</label>
+                        <select id="hashFmt" class="field">
+                            <option value="hex">Hex (küçük harf)</option>
+                            <option value="HEX">Hex (BÜYÜK HARF)</option>
+                            <option value="b64">Base64</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="hashOut" class="space-y-2"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+                <h3 class="text-sm font-semibold text-white"><i class="fa-solid fa-magnifying-glass-chart mr-2 text-blue-400"></i>Hash karşılaştır / türünü tanı</h3>
+                <input id="cmpHash" type="text" class="field font-mono" placeholder="Bir hash yapıştır; yukarıdaki metinle eşleşip eşleşmediğini ve türünü söyleyeyim" autocomplete="off">
+                <div id="cmpResult" class="text-sm text-slate-300"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <div>
+                    <h3 class="text-sm font-semibold text-white"><i class="fa-solid fa-server mr-2 text-purple-400"></i>Parola saklama özetleri: bcrypt &amp; Argon2id</h3>
+                    <p class="text-xs text-amber-300/90 mt-1 leading-relaxed">Bu bölüm sunucuda çalışır; girilen metin sunucuya gönderilir (kaydedilmez). Gerçek şifreni değil, test metni kullan.</p>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3 items-end">
+                    <div class="sm:col-span-1">
+                        <label class="text-xs text-slate-400 block mb-1">bcrypt maliyeti: <span id="costLabel" class="font-mono text-blue-300">12</span></label>
+                        <input type="range" id="bcCost" min="8" max="14" value="12">
+                    </div>
+                    <button type="button" id="bcBtn" class="btn-primary"><i class="fa-solid fa-lock mr-2"></i>bcrypt üret</button>
+                    <button type="button" id="argBtn" disabled title="Bu Netlify sürümünde desteklenmiyor" class="btn-primary"><i class="fa-solid fa-lock mr-2"></i>Argon2id üret</button>
+                </div>
+                <div id="srvHashOut" class="space-y-2"></div>
+                <div class="border-t border-slate-800 pt-4 space-y-3">
+                    <label class="text-xs text-slate-400 block">Doğrula: yukarıdaki metin, bu özetle eşleşiyor mu?</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="verifyHash" type="text" class="field font-mono" placeholder="$2y$12$... veya $argon2id$..." autocomplete="off">
+                        <button type="button" id="verifyBtn" class="btn-primary whitespace-nowrap">Doğrula</button>
+                    </div>
+                    <div id="verifyOut" class="text-sm"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TAB: HASHID ============ -->
+        <section id="tab-hashid" class="max-w-4xl mx-auto hidden-view space-y-5">
+            <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+                <div>
+                    <h2 class="text-lg font-bold text-white"><i class="fa-solid fa-fingerprint mr-2 text-cyan-400"></i>HashID — olası tür analizi</h2>
+                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">Hash veya parola özeti biçimini yerel olarak inceler. Uzunluk, karakter kümesi ve tanınabilir önekler değerlendirilir. Aynı biçim birden fazla algoritmada kullanılabildiği için sonuçlar kesin teşhis değildir.</p>
+                </div>
+                <label for="hashIdInput" class="text-xs font-semibold text-slate-300 block">Hash girdisi</label>
+                <textarea id="hashIdInput" rows="3" maxlength="4096" spellcheck="false" autocomplete="off" class="field font-mono" placeholder="Hash değerini buraya yapıştır"></textarea>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="hashIdBtn" class="btn-primary"><i class="fa-solid fa-magnifying-glass mr-2"></i>Olası türleri bul</button>
+                    <button type="button" id="hashIdClear" class="btn-ghost">Temizle</button>
+                </div>
+                <div id="hashIdOut" class="space-y-2" aria-live="polite"></div>
+                <div class="border border-amber-500/20 bg-amber-500/5 rounded-xl p-3 text-xs text-amber-200/90 leading-relaxed">Bu bölüm hash kırmaz, parola tahmini yapmaz ve girdi sunucuya gönderilmez. Salt, parametreler veya algoritmaya özgü metadata bulunmuyorsa kesin algoritmayı yalnızca hash metninden belirlemek çoğu zaman mümkün değildir.</div>
+            </div>
+        </section>
+
+        <!-- ============ TAB: CVE ============ -->
+        <section id="tab-cve" class="max-w-4xl mx-auto hidden-view">
+            <div class="max-w-3xl mx-auto">
+                <form id="cveForm" class="glass-card p-2 sm:p-3 rounded-2xl pulse-glow flex flex-col sm:flex-row items-center gap-2">
+                    <div class="relative w-full flex items-center">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500"><i class="fa-solid fa-bug text-lg"></i></div>
+                        <input id="cveInput" type="text" maxlength="100" placeholder="CVE-2021-44228 veya anahtar kelime (ör. log4j)"
+                            class="w-full pl-11 pr-4 py-3.5 bg-slate-900/90 text-slate-100 placeholder-slate-500 rounded-xl border border-slate-700/60 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm sm:text-base font-mono transition-all" required>
+                    </div>
+                    <button type="submit" id="cveBtn" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center whitespace-nowrap active:scale-95">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i><span>Çözümle</span>
+                    </button>
+                </form>
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs text-slate-400">
+                    <span class="text-slate-500 font-medium">Hızlı Örnekler:</span>
+                    <button type="button" data-cve="CVE-2021-44228" class="cve-ex px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-blue-400 border border-slate-700/50 font-mono">CVE-2021-44228</button>
+                    <button type="button" data-cve="CVE-2014-0160" class="cve-ex px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-purple-400 border border-slate-700/50 font-mono">CVE-2014-0160</button>
+                    <button type="button" data-cve="CVE-2017-0144" class="cve-ex px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-emerald-400 border border-slate-700/50 font-mono">CVE-2017-0144</button>
+                    <button type="button" data-cve="openssl" class="cve-ex px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-amber-400 border border-slate-700/50 font-mono">openssl</button>
+                </div>
+            </div>
+
+            <div id="cveLoading" class="hidden-view max-w-3xl mx-auto py-12 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/30 mb-4 text-blue-400 text-2xl animate-spin"><i class="fa-solid fa-circle-notch"></i></div>
+                <h3 class="text-lg font-semibold text-white">Sorgulanıyor...</h3>
+                <p class="text-slate-400 text-sm mt-1 font-mono">NVD ve EPSS verileri alınıyor</p>
+            </div>
+            <div id="cveError" class="hidden-view max-w-3xl mx-auto mt-6 text-sm text-red-300 border border-red-500/30 bg-red-500/5 rounded-xl p-4"></div>
+            <div id="cveResult" class="mt-8 space-y-5"></div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section id="about" class="max-w-3xl mx-auto mt-14 glass-card rounded-2xl p-6 text-sm text-slate-400 leading-relaxed">
+            <h2 class="text-white font-semibold mb-2"><i class="fa-solid fa-circle-info mr-2 text-blue-400"></i>Hakkında</h2>
+            <ul class="list-disc pl-5 space-y-1.5">
+                <li><b class="text-slate-300">Şifre denetimi:</b> uzunluk, karakter çeşitliliği, yaygın şifreler, ardışık/tekrarlayan örüntüler, klavye dizilimleri ve yıl/tarih kalıpları değerlendirilir. Sonuç bir tahmindir; garanti değildir.</li>
+                <li><b class="text-slate-300">Sızıntı kontrolü:</b> k-anonimlik yöntemiyle çalışır. Tarayıcın şifrenin SHA-1 özetinin yalnızca ilk 5 karakterini gönderir, eşleşmeyi kendi içinde yapar.</li>
+                <li><b class="text-slate-300">Hash:</b> MD5 ve SHA-1 güvenlik için artık yetersizdir; parola saklamak için bcrypt veya Argon2id kullan.</li>
+                <li><b class="text-slate-300">CVE:</b> veriler ABD NIST NVD veritabanından, istismar olasılığı FIRST EPSS servisinden gelir. NVD açıklamaları İngilizcedir; Türkçe özet, CVSS vektöründen otomatik üretilir.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-800/80 mt-12 py-6 text-center text-xs text-slate-500">
+        PassGuard · QWEROSY · Şifrelerini kimseyle paylaşma, her hesap için benzersiz şifre kullan.
+    </footer>
+
+    <div id="toast" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-600 text-sm text-white shadow-xl"></div>
+
+<script>
+'use strict';
+
+/* ================= Yardımcılar ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc = new TextEncoder();
+
+function secureInt(n) {
+    const max = Math.floor(0x100000000 / n) * n;
+    const a = new Uint32Array(1);
+    do { crypto.getRandomValues(a); } while (a[0] >= max);
+    return a[0] % n;
+}
+
+let toastTimer;
+function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+    }
+    toast('Kopyalandı');
+}
+
+/* ================= Sekmeler ================= */
+function showTab(name) {
+    ['check', 'gen', 'hash', 'hashid', 'cve'].forEach(t => $('tab-' + t).classList.toggle('hidden-view', t !== name));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    if (name === 'gen' && !genResults.length) renderGen();
+    if (name === 'hash') renderHashes();
+    history.replaceState(null, '', '#' + name);
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+/* ================= ŞİFRE DENETİMİ ================= */
+const COMMON = new Set(('123456 123456789 12345678 12345 1234567 1234567890 12345678910 1234 123123 111111 000000 654321 987654321 112233 121212 555555 666666 777777 888888 999999 123321 1q2w3e4r 1qaz2wsx 1q2w3e qazwsx qazwsxedc zxcvbnm asdfgh asdfghjkl qwerty qwertyuiop qwerty123 qwerty1 abc123 abcd1234 password password1 password123 passw0rd p@ssw0rd p@ssword iloveyou welcome login admin admin123 administrator root toor test test123 guest changeme default pass pass123 master hello monkey dragon letmein football baseball superman batman trustno1 sunshine princess shadow michael jennifer charlie secret summer winter sifre sifre123 sifrem parola parola123 deneme deneme123 merhaba merhaba123 seviyorum askim canim sevgilim kralsin sonsuz hayat kardes bebegim galatasaray fenerbahce besiktas trabzonspor turkiye ataturk istanbul ankara izmir bursa elazig mustafa mehmet ahmet ali ayse fatma zeynep 1905 1907 1903 1967 1881 1071 5555 0000 1111 2222 3333 4444 6666 7777 8888 9999').split(' '));
+
+const COMMON_WORDS = ('password admin qwerty welcome login master hello monkey dragon letmein football baseball superman batman sunshine princess shadow iloveyou secret summer winter spring autumn freedom cookie ninja love user root test guest changeme default sifre parola merhaba askim seviyorum canim deneme galatasaray fenerbahce besiktas trabzonspor turkiye ataturk istanbul ankara izmir bursa elazig mustafa mehmet ahmet zeynep fatma ayse hayat sevgi kardes sonsuz bebegim kralsin ozgur turkey qwertyuiop asdfgh zxcvbn').split(' ');
+
+const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890', 'qazwsxedcrfvtgbyhnujmikolp', 'qwertyuıopğü', 'asdfghjklşi', 'zxcvbnmöç', '1q2w3e4r5t6y7u8i9o0p'];
+const LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '@': 'a', '$': 's', '!': 'i', '|': 'i', '€': 'e' };
+const TR_MAP = { 'ı': 'i', 'ş': 's', 'ç': 'c', 'ğ': 'g', 'ö': 'o', 'ü': 'u' };
+
+function normChar(c, leet) {
+    let l = c === 'İ' ? 'i' : c.toLowerCase();
+    if (TR_MAP[l]) l = TR_MAP[l];
+    if (leet && LEET[l]) l = LEET[l];
+    return l.length === 1 ? l : c;
+}
+
+function analyzePassword(pw) {
+    const chars = [...pw];
+    const len = chars.length;
+    const has = {
+        lower: /\p{Ll}/u.test(pw),
+        upper: /\p{Lu}/u.test(pw),
+        digit: /\p{Nd}/u.test(pw),
+        symbol: /[^\p{L}\p{N}]/u.test(pw)
+    };
+    const nonAscii = /[^\x00-\x7F]/.test(pw) && /\p{L}/u.test(pw.replace(/[\x00-\x7F]/g, ''));
+    let pool = (has.lower ? 26 : 0) + (has.upper ? 26 : 0) + (has.digit ? 10 : 0) + (has.symbol ? 33 : 0) + (nonAscii ? 12 : 0);
+    if (pool === 0) pool = 10;
+
+    const w = new Array(len).fill(1);
+    const flags = { common: false, word: false, seq: false, repeat: false, keyboard: false, year: false };
+
+    // Üst üste 3+ aynı karakter (aaa, 111). İki harflik doğal çiftler (ss, rr) cezalandırılmaz.
+    for (let i = 2; i < len; i++) {
+        if (chars[i] === chars[i - 1] && chars[i] === chars[i - 2]) {
+            w[i] = Math.min(w[i], 0.2);
+            w[i - 1] = Math.min(w[i - 1], 0.5);
+            flags.repeat = true;
+        }
+    }
+    // Ardışık artan/azalan diziler (abcd, 4321)
+    for (let i = 2; i < len; i++) {
+        const d1 = chars[i].codePointAt(0) - chars[i - 1].codePointAt(0);
+        const d2 = chars[i - 1].codePointAt(0) - chars[i - 2].codePointAt(0);
+        if ((d1 === 1 || d1 === -1) && d1 === d2) {
+            w[i] = Math.min(w[i], 0.25);
+            w[i - 1] = Math.min(w[i - 1], 0.5);
+            flags.seq = true;
+        }
+    }
+    // Klavye dizilimleri
+    const lower = chars.map(c => (c === 'İ' ? 'i' : c.toLowerCase()));
+    for (const row of KB_ROWS) {
+        for (const r of [row, [...row].reverse().join('')]) {
+            for (let i = 0; i + 4 <= len; i++) {
+                let L = 4;
+                if (!r.includes(lower.slice(i, i + L).join(''))) continue;
+                while (i + L < len && r.includes(lower.slice(i, i + L + 1).join(''))) L++;
+                for (let k = i; k < i + L; k++) w[k] = Math.min(w[k], 0.25);
+                flags.keyboard = true;
+            }
+        }
+    }
+    // Yıl kalıpları
+    const yearRe = /(?:19|20)\d{2}/g;
+    let m;
+    const joined = chars.join('');
+    // joined ile chars aynı indekslenemeyebilir (astral karakterler); yıl yalnızca ASCII rakam olduğundan güvenli kabul edilir
+    if (joined.length === len) {
+        while ((m = yearRe.exec(joined)) !== null) {
+            for (let k = m.index; k < m.index + 4; k++) w[k] = Math.min(w[k], 0.5);
+            flags.year = true;
+        }
+    } else if (/(?:19|20)\d{2}/.test(joined)) {
+        flags.year = true;
+    }
+    // Yaygın kelimeler (leet ve Türkçe karakter normalizasyonu ile)
+    const norm = chars.map(c => normChar(c, true));
+    const normStr = norm.join('');
+    for (const word of COMMON_WORDS) {
+        let from = 0, idx;
+        while ((idx = normStr.indexOf(word, from)) !== -1) {
+            if (norm.length === len) {
+                for (let k = idx; k < idx + word.length && k < len; k++) w[k] = Math.min(w[k], 0.35);
+            }
+            flags.word = true;
+            from = idx + 1;
+        }
+    }
+    // Tam yaygın şifre eşleşmesi (sondaki rakam/sembol temizlenerek)
+    const plainNorm = chars.map(c => normChar(c, false)).join('');
+    const stripped = normStr.replace(/[^a-z]+$/, '');
+    if (COMMON.has(plainNorm) || COMMON.has(normStr) || (stripped.length >= 4 && COMMON.has(stripped))) flags.common = true;
+    // Tekrarlayan blok (abcabc)
+    const rep = /^(.{2,}?)\1+$/u.exec(pw);
+    if (rep) {
+        const blk = [...rep[1]].length;
+        for (let k = blk; k < len; k++) w[k] = Math.min(w[k], 0.1);
+        flags.repeat = true;
+    }
+
+    let bits = w.reduce((a, b) => a + b, 0) * Math.log2(pool);
+    if (flags.common) bits = Math.min(bits, 14);
+    bits = Math.max(0, bits);
+
+    const typeCount = ['lower', 'upper', 'digit', 'symbol'].filter(k => has[k]).length;
+    return { len, has, pool, bits, flags, typeCount };
+}
+
+function levelFor(bits, len, breached, common) {
+    if (breached || common) return 0;
+    if (len < 8) return Math.min(1, bits < 28 ? 0 : 1);
+    if (bits < 28) return 0;
+    if (bits < 40) return 1;
+    if (bits < 60) return 2;
+    if (bits < 80) return 3;
+    return 4;
+}
+const LEVELS = [
+    { name: 'Çok zayıf', color: '#ef4444', safe: 'GÜVENLİ DEĞİL' },
+    { name: 'Zayıf', color: '#f97316', safe: 'GÜVENLİ DEĞİL' },
+    { name: 'Orta', color: '#eab308', safe: 'KISMEN GÜVENLİ' },
+    { name: 'Güçlü', color: '#10b981', safe: 'GÜVENLİ' },
+    { name: 'Çok güçlü', color: '#06b6d4', safe: 'GÜVENLİ' }
+];
+
+function fmtDuration(sec) {
+    if (!isFinite(sec) || sec > 4.4e17) return 'evrenin yaşından uzun';
+    if (sec < 1) return 'anında';
+    const units = [['saniye', 60], ['dakika', 60], ['saat', 24], ['gün', 365], ['yıl', 1000], ['bin yıl', 1000], ['milyon yıl', 1000], ['milyar yıl', 1e9]];
+    let v = sec;
+    for (let i = 0; i < units.length; i++) {
+        if (v < units[i][1] || i === units.length - 1) {
+            const n = v < 10 ? v.toFixed(1).replace('.', ',') : Math.round(v).toLocaleString('tr-TR');
+            return n + ' ' + units[i][0];
+        }
+        v /= units[i][1];
+    }
+    return '-';
+}
+
+const SCENARIOS = [
+    { label: 'Çevrimiçi saldırı', hint: 'saniyede 100 deneme', rate: 1e2 },
+    { label: 'Yavaş hash (bcrypt vb.)', hint: 'saniyede ~100 bin deneme', rate: 1e5 },
+    { label: 'Hızlı hash (MD5/SHA-1)', hint: 'saniyede ~10 milyar deneme', rate: 1e10 }
+];
+
+let breachState = { status: 'idle', count: 0 };
+let breachToken = 0;
+let breachTimer;
+let lastAnalysis = null;
+
+async function sha1Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-1', enc.encode(str));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+async function pwnedCount(pw, signal) {
+    if (!(window.crypto && crypto.subtle)) throw new Error('subtle');
+    const h = await sha1Hex(pw);
+    const prefix = h.slice(0, 5), suffix = h.slice(5);
+    const res = await fetch('https://api.pwnedpasswords.com/range/' + prefix, { headers: { 'Add-Padding': 'true' }, signal, referrerPolicy: 'no-referrer' });
+    if (!res.ok) throw new Error('http ' + res.status);
+    const text = await res.text();
+    for (const line of text.split('\n')) {
+        const [s, c] = line.trim().split(':');
+        if (s === suffix) return parseInt(c, 10) || 0;
+    }
+    return 0;
+}
+
+function renderBreach() {
+    const el = $('breachStatus');
+    const s = breachState;
+    if (!$('breachToggle').checked) {
+        el.innerHTML = '<span class="text-slate-400"><i class="fa-solid fa-ban mr-2"></i>Sızıntı kontrolü kapalı.</span>';
+    } else if (s.status === 'loading') {
+        el.innerHTML = '<span class="text-slate-400"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Bilinen veri sızıntılarında aranıyor...</span>';
+    } else if (s.status === 'found') {
+        el.innerHTML = '<span class="text-red-400 font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Bu şifre bilinen veri sızıntılarında ' + s.count.toLocaleString('tr-TR') + ' kez görüldü.</span><p class="text-xs text-slate-400 mt-1">Saldırganlar bu şifreyi doğrudan deneme listelerine koyar. Hiçbir hesapta kullanma.</p>';
+    } else if (s.status === 'clean') {
+        el.innerHTML = '<span class="text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check mr-2"></i>Bilinen veri sızıntılarında bulunamadı.</span><p class="text-xs text-slate-500 mt-1">Bu, şifrenin hiç sızmadığını garanti etmez; yalnızca bilinen kayıtlarda yok demektir.</p>';
+    } else if (s.status === 'error') {
+        el.innerHTML = '<span class="text-amber-400"><i class="fa-solid fa-plug-circle-xmark mr-2"></i>Sızıntı servisine ulaşılamadı (bağlantı, reklam engelleyici veya HTTPS gerekli olabilir). Aşağıdaki puan yalnızca yerel analize dayanır.</span>';
+    } else {
+        el.innerHTML = '<span class="text-slate-500">Sızıntı kontrolü için en az 4 karakter gerekir.</span>';
+    }
+}
+
+function renderCheck() {
+    const pw = $('pwInput').value;
+    if (!pw) {
+        $('checkEmpty').classList.remove('hidden-view');
+        $('checkResult').classList.add('hidden-view');
+        breachToken++;
+        clearTimeout(breachTimer);
+        breachState = { status: 'idle', count: 0 };
+        return;
+    }
+    $('checkEmpty').classList.add('hidden-view');
+    $('checkResult').classList.remove('hidden-view');
+
+    const a = analyzePassword(pw);
+    lastAnalysis = a;
+    const breached = breachState.status === 'found';
+    const lvlIdx = levelFor(a.bits, a.len, breached, a.flags.common);
+    const lvl = LEVELS[lvlIdx];
+    let score = Math.min(100, Math.round(a.bits / 90 * 100));
+    if (breached) score = Math.min(score, 5);
+    else if (a.flags.common) score = Math.min(score, 8);
+    else if (a.len < 8) score = Math.min(score, 25);
+
+    $('verdictTitle').textContent = lvl.name;
+    $('verdictTitle').style.color = lvl.color;
+    const badge = $('verdictBadge');
+    badge.textContent = breached ? 'GÜVENLİ DEĞİL · SIZDIRILMIŞ' : lvl.safe;
+    badge.style.color = breached ? '#ef4444' : lvl.color;
+    badge.style.borderColor = (breached ? '#ef4444' : lvl.color) + '66';
+    badge.style.background = (breached ? '#ef4444' : lvl.color) + '1a';
+    $('meterBar').style.width = Math.max(4, score) + '%';
+    $('meterBar').style.backgroundColor = lvl.color;
+
+    let text;
+    if (breached) text = 'Bu şifre daha önce sızdırılmış. Ne kadar karmaşık görünürse görünsün güvenli değildir; hemen değiştir.';
+    else if (a.flags.common) text = 'Bu şifre çok yaygın bir şifre veya yaygın bir şifrenin küçük bir değişikliği. Saldırganlar bunu ilk denemeler arasında dener.';
+    else if (a.len < 8) text = 'Şifre çok kısa. Kısa şifreler kaba kuvvetle kısa sürede kırılır.';
+    else if (lvlIdx <= 1) text = 'Şifre tahmin edilmesi kolay örüntüler içeriyor veya yeterince uzun değil. Daha uzun ve rastgele bir şifre kullan.';
+    else if (lvlIdx === 2) text = 'Orta düzeyde. Önemli hesaplar için daha uzun, daha rastgele bir şifre veya parola cümlesi öneririm.';
+    else text = 'İyi görünüyor. Yine de her hesapta benzersiz bir şifre kullan ve mümkünse iki adımlı doğrulamayı aç.';
+    $('verdictText').textContent = text;
+
+    $('stLen').textContent = a.len;
+    $('stBits').textContent = Math.round(a.bits) + ' bit';
+    $('stPool').textContent = a.pool;
+    $('stScore').textContent = score + '/100';
+
+    const guesses = Math.pow(2, a.bits) / 2;
+    $('crackList').innerHTML = SCENARIOS.map(s =>
+        '<div class="flex items-center justify-between gap-3 out-row px-3 py-2"><div><div class="text-slate-200">' + esc(s.label) + '</div><div class="text-[11px] text-slate-500">' + esc(s.hint) + '</div></div><div class="font-mono text-right text-blue-300">' + esc(fmtDuration(guesses / s.rate)) + '</div></div>'
+    ).join('');
+
+    const f = a.flags;
+    const items = [
+        [a.len >= 12, 'En az 12 karakter uzunluğunda'],
+        [a.typeCount >= 3, 'En az 3 farklı karakter türü (büyük, küçük, rakam, sembol)'],
+        [!f.common && !f.word, 'Yaygın şifre veya kelime içermiyor'],
+        [!f.seq && !f.keyboard, 'Ardışık veya klavye dizilimi (abcd, 1234, qwerty) yok'],
+        [!f.repeat, 'Tekrarlayan karakter veya blok yok'],
+        [!f.year, 'Yıl veya tarih kalıbı içermiyor']
+    ];
+    if (breachState.status === 'found') items.push([false, 'Veri sızıntılarında görülmedi']);
+    else if (breachState.status === 'clean') items.push([true, 'Veri sızıntılarında görülmedi']);
+    $('checkList').innerHTML = items.map(([ok, t]) =>
+        '<li class="flex items-start gap-2"><i class="fa-solid ' + (ok ? 'fa-circle-check text-emerald-400' : 'fa-circle-xmark text-red-400') + ' mt-0.5"></i><span class="' + (ok ? 'text-slate-300' : 'text-slate-200') + '">' + esc(t) + '</span></li>'
+    ).join('');
+
+    const tips = [];
+    if (breached) tips.push('Bu şifreyi kullandığın tüm hesaplarda hemen değiştir.');
+    if (a.len < 12) tips.push('Uzunluğu en az 12, tercihen 16 karaktere çıkar. Uzunluk, karmaşıklıktan daha çok güç katar.');
+    if (a.typeCount < 3) tips.push('Büyük/küçük harf, rakam ve sembolü karıştır.');
+    if (f.common || f.word) tips.push('Kelime, isim, takım adı veya yaygın şifre kullanma; harf yerine rakam koymak (a→4) kimseyi kandırmaz.');
+    if (f.seq || f.keyboard) tips.push('abcd, 1234 ve qwerty gibi ardışık veya klavye dizilimlerinden kaçın.');
+    if (f.repeat) tips.push('Aynı karakteri veya bloğu tekrarlama.');
+    if (f.year) tips.push('Doğum yılı, tarih gibi tahmin edilebilir sayılardan kaçın.');
+    if (tips.length) {
+        tips.push('Aklında tutmak zorsa 5-6 rastgele kelimeden oluşan bir parola cümlesi kullan ya da bir şifre yöneticisi edin.');
+        $('tipsList').innerHTML = tips.map(t => '<li>' + esc(t) + '</li>').join('');
+        $('tipsBox').classList.remove('hidden-view');
+    } else {
+        $('tipsBox').classList.add('hidden-view');
+    }
+    renderBreach();
+}
+
+function scheduleBreach() {
+    clearTimeout(breachTimer);
+    breachToken++;
+    const token = breachToken;
+    const pw = $('pwInput').value;
+    if (!pw || !$('breachToggle').checked || [...pw].length < 4) {
+        breachState = { status: 'idle', count: 0 };
+        return;
+    }
+    breachState = { status: 'loading', count: 0 };
+    breachTimer = setTimeout(async () => {
+        const ctrl = new AbortController();
+        const to = setTimeout(() => ctrl.abort(), 8000);
+        try {
+            const count = await pwnedCount(pw, ctrl.signal);
+            if (token !== breachToken) return;
+            breachState = count > 0 ? { status: 'found', count } : { status: 'clean', count: 0 };
+        } catch (e) {
+            if (token !== breachToken) return;
+            breachState = { status: 'error', count: 0 };
+        } finally {
+            clearTimeout(to);
+        }
+        renderCheck();
+    }, 700);
+}
+
+$('pwInput').addEventListener('input', () => { scheduleBreach(); renderCheck(); });
+$('breachToggle').addEventListener('change', () => { scheduleBreach(); renderCheck(); });
+$('pwToggle').addEventListener('click', () => {
+    const i = $('pwInput');
+    const show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    $('pwToggle').innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
+});
+$('goGen').addEventListener('click', () => showTab('gen'));
+
+/* ================= ŞİFRE ÜRETİMİ ================= */
+const WORDLIST = ('elma armut kiraz cilek karpuz kavun incir nar portakal limon muz seftali erik visne uzum ceviz badem fistik findik kestane ' +
+'masa sandalye kapi pencere duvar tavan zemin merdiven balkon bahce kedi kopek kus balik at inek koyun keci tavuk horoz ordek kaz kurt tilki ayi aslan kaplan fil zurafa maymun tavsan fare kartal sahin leylek serce karga ' +
+'dag deniz nehir gol orman col ada vadi tepe yayla sahil dalga ruzgar yagmur kar bulut gok yildiz ay gunes sis firtina simsek ' +
+'kitap kalem defter silgi canta saat gozluk sapka eldiven ceket pantolon gomlek ayakkabi corap kemer ' +
+'ekmek peynir zeytin bal yogurt corba pilav makarna kebap baklava simit borek lokma cay kahve ayran sut su tuz biber ' +
+'araba otobus tren ucak gemi bisiklet motor kamyon taksi vapur okul sinif ogretmen ogrenci tahta harita sayi harf kelime cumle ' +
+'sehir koy sokak cadde meydan kopru cami kale saray muze liman istasyon pazar carsi ' +
+'mavi kirmizi yesil sari mor turuncu pembe siyah beyaz gri kahverengi ' +
+'hizli yavas buyuk kucuk uzun kisa genis dar agir hafif sicak soguk tatli tuzlu eski yeni guzel temiz ' +
+'cicek gul lale papatya cam cinar kayin mese demir bakir altin gumus celik tas kum toprak kaya ' +
+'piyano gitar keman davul flut saz ney futbol basket tenis yuzme kosu okcu masal roman siir sarki resim film tiyatro oyun ' +
+'ates buz nefes golge isik renk ses koku tat dokunus ruya hayal umut cesaret sabir sevgi baris dostluk ozgurluk yolcu gezgin kasif denizci pilot ressam sair yazar mimar ' +
+'kapi kilit anahtar kopru yol patika iz harita pusula fener mum lamba ayna saat takvim zil davet mektup posta kartpostal ' +
+'tavla satranc bulmaca kule vezir kale piyon sah bayrak kalkan kilic yay ok zirh').split(/\s+/).filter((w, i, a) => w && a.indexOf(w) === i);
+
+const SETS = {
+    lower: 'abcdefghijklmnopqrstuvwxyz',
+    upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    digit: '0123456789',
+    symbol: '!@#$%^&*()-_=+[]{};:,.?/'
+};
+const AMBIG_RE = /[Il1O0o]/g;
+
+let genMode = 'random';
+let genResults = [];
+
+function makePassword(len, sets, noAmbig) {
+    const pools = sets.map(s => noAmbig ? s.replace(AMBIG_RE, '') : s);
+    const all = pools.join('');
+    const out = pools.map(p => p[secureInt(p.length)]);
+    while (out.length < len) out.push(all[secureInt(all.length)]);
+    for (let i = out.length - 1; i > 0; i--) {
+        const j = secureInt(i + 1);
+        [out[i], out[j]] = [out[j], out[i]];
+    }
+    return { value: out.join(''), bits: len * Math.log2(all.length) };
+}
+
+function makePhrase(words, sep, cap, addNum) {
+    const parts = [];
+    for (let i = 0; i < words; i++) {
+        let w = WORDLIST[secureInt(WORDLIST.length)];
+        if (cap) w = w[0].toUpperCase() + w.slice(1);
+        parts.push(w);
+    }
+    let value = parts.join(sep);
+    let bits = words * Math.log2(WORDLIST.length);
+    if (addNum) {
+        value += sep + (secureInt(90) + 10);
+        bits += Math.log2(90);
+    }
+    return { value, bits };
+}
+
+function renderGen() {
+    genResults = [];
+    for (let i = 0; i < 5; i++) {
+        if (genMode === 'random') {
+            const sets = [];
+            if ($('gUpper').checked) sets.push(SETS.upper);
+            if ($('gLower').checked) sets.push(SETS.lower);
+            if ($('gDigit').checked) sets.push(SETS.digit);
+            if ($('gSymbol').checked) sets.push(SETS.symbol);
+            if (!sets.length) { sets.push(SETS.lower); $('gLower').checked = true; }
+            const len = Math.max(parseInt($('genLen').value, 10), sets.length);
+            genResults.push(makePassword(len, sets, $('gAmbig').checked));
+        } else {
+            genResults.push(makePhrase(parseInt($('genWords').value, 10), $('genSep').value, $('gCap').checked, $('gNum').checked));
+        }
+    }
+    $('genResults').innerHTML = genResults.map((r, i) => {
+        const lvl = LEVELS[levelFor(r.bits, 99, false, false)];
+        return '<div class="glass-card rounded-xl p-3 flex items-center gap-3">' +
+            '<div class="flex-1 min-w-0"><div class="font-mono text-sm sm:text-base text-white break-all select-all">' + esc(r.value) + '</div>' +
+            '<div class="text-[11px] mt-1" style="color:' + lvl.color + '">' + esc(lvl.name) + ' · ~' + Math.round(r.bits) + ' bit entropi</div></div>' +
+            '<button type="button" class="btn-ghost" data-copy="' + i + '"><i class="fa-regular fa-copy mr-1"></i>Kopyala</button></div>';
+    }).join('');
+}
+
+$('genResults').addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (b) copyText(genResults[+b.dataset.copy].value);
+});
+document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+    genMode = b.dataset.genmode;
+    document.querySelectorAll('.seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    $('genRandomOpts').classList.toggle('hidden-view', genMode !== 'random');
+    $('genPhraseOpts').classList.toggle('hidden-view', genMode !== 'phrase');
+    renderGen();
+}));
+$('genLen').addEventListener('input', () => { $('lenLabel').textContent = $('genLen').value; renderGen(); });
+$('genWords').addEventListener('input', () => { $('wordsLabel').textContent = $('genWords').value; renderGen(); });
+['gUpper', 'gLower', 'gDigit', 'gSymbol', 'gAmbig', 'gCap', 'gNum', 'genSep'].forEach(id => $(id).addEventListener('change', renderGen));
+$('genBtn').addEventListener('click', renderGen);
+
+/* ================= HASH ================= */
+function md5(bytes) {
+    const S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+    const K = new Uint32Array(64);
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+    const len = bytes.length;
+    const padLen = (((len + 8) >>> 6) + 1) * 64;
+    const buf = new Uint8Array(padLen);
+    buf.set(bytes);
+    buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, (len << 3) >>> 0, true);
+    dv.setUint32(padLen - 4, Math.floor(len / 0x20000000) >>> 0, true);
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    const M = new Uint32Array(16);
+    for (let off = 0; off < padLen; off += 64) {
+        for (let j = 0; j < 16; j++) M[j] = dv.getUint32(off + j * 4, true);
+        let A = a0, B = b0, C = c0, D = d0;
+        for (let i = 0; i < 64; i++) {
+            let F, g;
+            if (i < 16) { F = (B & C) | (~B & D); g = i; }
+            else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+            else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+            else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+            F = (F + A + K[i] + M[g]) >>> 0;
+            A = D; D = C; C = B;
+            B = (B + (((F << S[i]) | (F >>> (32 - S[i]))) >>> 0)) >>> 0;
+        }
+        a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+    }
+    const out = new Uint8Array(16);
+    const odv = new DataView(out.buffer);
+    odv.setUint32(0, a0, true); odv.setUint32(4, b0, true); odv.setUint32(8, c0, true); odv.setUint32(12, d0, true);
+    return out;
+}
+
+function hmacMd5(key, msg) {
+    let k = key.length > 64 ? md5(key) : key;
+    const ipad = new Uint8Array(64 + msg.length), opad = new Uint8Array(64 + 16);
+    for (let i = 0; i < 64; i++) {
+        const kb = i < k.length ? k[i] : 0;
+        ipad[i] = kb ^ 0x36;
+        opad[i] = kb ^ 0x5c;
+    }
+    ipad.set(msg, 64);
+    opad.set(md5(ipad), 64);
+    return md5(opad);
+}
+
+const ALGOS = [
+    { id: 'md5', label: 'MD5', note: 'Güvensiz; yalnızca sağlama toplamı için' },
+    { id: 'SHA-1', label: 'SHA-1', note: 'Güvensiz; yeni kullanımda önerilmez' },
+    { id: 'SHA-256', label: 'SHA-256', note: 'Genel amaçlı, güvenli' },
+    { id: 'SHA-384', label: 'SHA-384', note: 'Genel amaçlı, güvenli' },
+    { id: 'SHA-512', label: 'SHA-512', note: 'Genel amaçlı, güvenli' }
+];
+
+async function computeDigest(algo, text, key) {
+    const msg = enc.encode(text);
+    if (algo === 'md5') return key ? hmacMd5(enc.encode(key), msg) : md5(msg);
+    if (!(window.crypto && crypto.subtle)) throw new Error('subtle');
+    if (key) {
+        const k = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: algo }, false, ['sign']);
+        return new Uint8Array(await crypto.subtle.sign('HMAC', k, msg));
+    }
+    return new Uint8Array(await crypto.subtle.digest(algo, msg));
+}
+
+function formatBytes(bytes, fmt) {
+    if (fmt === 'b64') {
+        let s = '';
+        bytes.forEach(b => { s += String.fromCharCode(b); });
+        return btoa(s);
+    }
+    const hex = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+    return fmt === 'HEX' ? hex.toUpperCase() : hex;
+}
+
+let hashVals = [];
+let hashSeq = 0;
+
+async function renderHashes() {
+    const seq = ++hashSeq;
+    const text = $('hashText').value;
+    const key = $('hashKey').value;
+    const fmt = $('hashFmt').value;
+    if (!text) {
+        hashVals = [];
+        $('hashOut').innerHTML = '<div class="text-center text-slate-500 text-sm py-4">Hash üretmek için metin yaz.</div>';
+        $('cmpResult').innerHTML = '';
+        return;
+    }
+    try {
+        const results = [];
+        for (const a of ALGOS) {
+            const d = await computeDigest(a.id, text, key);
+            results.push({ label: (key ? 'HMAC-' : '') + a.label, note: a.note, value: formatBytes(d, fmt), raw: d, id: a.id });
+        }
+        if (seq !== hashSeq) return;
+        hashVals = results;
+        $('hashOut').innerHTML = results.map((r, i) =>
+            '<div class="out-row px-3 py-2.5 flex items-center gap-3"><div class="w-24 shrink-0"><div class="text-xs font-semibold text-blue-300">' + esc(r.label) + '</div><div class="text-[10px] text-slate-500 leading-tight">' + esc(r.note) + '</div></div>' +
+            '<div class="font-mono text-xs text-slate-200 break-all flex-1 select-all">' + esc(r.value) + '</div>' +
+            '<button type="button" class="btn-ghost" data-hcopy="' + i + '"><i class="fa-regular fa-copy"></i></button></div>'
+        ).join('');
+        renderCompare();
+    } catch (e) {
+        $('hashOut').innerHTML = '<div class="text-sm text-amber-300">SHA hash işlemleri için güvenli bağlantı (HTTPS) gerekir.</div>';
+    }
+}
+
+function guessHashTypes(input) {
+    const h = String(input || '').trim();
+    if (!h) return [];
+    if (/^\$2[abxy]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(h)) return ['bcrypt'];
+    if (/^\$argon2id\$(?:v=\d+\$)?m=\d+,t=\d+,p=\d+\$[^$]+\$[^$]+$/.test(h)) return ['Argon2id'];
+    if (/^\$argon2i\$(?:v=\d+\$)?m=\d+,t=\d+,p=\d+\$[^$]+\$[^$]+$/.test(h)) return ['Argon2i'];
+    if (/^\$argon2d\$(?:v=\d+\$)?m=\d+,t=\d+,p=\d+\$[^$]+\$[^$]+$/.test(h)) return ['Argon2d'];
+    if (/^\$y\$/.test(h)) return ['yescrypt'];
+    if (/^\$7\$/.test(h)) return ['scrypt biçimi (crypt)'];
+    if (/^\$5\$/.test(h)) return ['SHA-256 crypt'];
+    if (/^\$6\$/.test(h)) return ['SHA-512 crypt'];
+    if (/^\$1\$/.test(h)) return ['MD5 crypt'];
+    if (/^\$apr1\$/.test(h)) return ['Apache APR1-MD5'];
+    if (/^\$(P|H)\$[./A-Za-z0-9]{31}$/.test(h)) return ['phpass (WordPress/phpBB biçimi)'];
+    if (/^\$S\$[./A-Za-z0-9]{52}$/.test(h)) return ['Drupal 7 phpass biçimi'];
+    if (/^pbkdf2_(sha1|sha256|sha512)\$/i.test(h)) return ['PBKDF2-' + h.split('$')[0].replace(/^pbkdf2_/i, '').toUpperCase() + ' (uygulama biçimi)'];
+    if (/^bcrypt_sha256\$/i.test(h)) return ['bcrypt-SHA256 (Django biçimi)'];
+    if (/^\{SSHA512\}/i.test(h)) return ['LDAP salted SHA-512'];
+    if (/^\{SSHA\}/i.test(h)) return ['LDAP salted SHA-1'];
+    if (/^\{SHA\}/i.test(h)) return ['LDAP SHA-1'];
+    if (/^\*?[0-9a-f]+$/i.test(h)) {
+        if (/^\*[0-9a-f]{40}$/i.test(h)) return ['MySQL 4.1+ SHA-1 (yıldız önekli)'];
+        if (h.length === 32) return ['MD5', 'NTLM', 'MD4 (aynı uzunluk ve Hex biçimi; ayırt edilemez)'];
+        if (h.length === 40) return ['SHA-1', 'RIPEMD-160 (biçim tek başına ayırt ettirmez)'];
+        if (h.length === 56) return ['SHA-224'];
+        if (h.length === 64) return ['SHA-256', 'BLAKE2s-256 (aynı çıktı uzunluğu)'];
+        if (h.length === 96) return ['SHA-384'];
+        if (h.length === 128) return ['SHA-512', 'BLAKE2b-512 (aynı çıktı uzunluğu)'];
+        if (h.length === 16) return ['64 bitlik kısa bir özet veya tanımlayıcı olabilir; tek başına belirlenemez'];
+    }
+    if (/^md5[0-9a-f]{32}$/i.test(h)) return ['PostgreSQL MD5 parola biçimi'];
+    return [];
+}
+function guessHashType(h) { const types = guessHashTypes(h); return types.length ? types.join(', ') : null; }
+
+function renderHashId() {
+    const raw = $('hashIdInput').value.trim();
+    const out = $('hashIdOut');
+    if (!raw) { out.replaceChildren(); return; }
+    const types = guessHashTypes(raw);
+    out.replaceChildren();
+    const heading = document.createElement('div');
+    heading.className = 'text-xs font-mono text-cyan-300 uppercase tracking-wider';
+    heading.textContent = types.length ? 'Olası türler (' + types.length + ')' : 'Biçim tanınamadı';
+    out.appendChild(heading);
+    if (!types.length) {
+        const note = document.createElement('p'); note.className = 'text-sm text-slate-400';
+        note.textContent = 'Bu biçim tanımlı imzalarla eşleşmedi. Hash türleri birbirine benzeyebilir; desteklenmeyen veya özel biçim de olabilir.'; out.appendChild(note); return;
+    }
+    const list = document.createElement('ul'); list.className = 'space-y-2';
+    for (const type of types) { const li = document.createElement('li'); li.className = 'rounded-lg border border-slate-700/60 bg-slate-900/70 px-3 py-2 text-sm text-slate-200'; li.textContent = type; list.appendChild(li); }
+    out.appendChild(list);
+    const note = document.createElement('p'); note.className = 'text-xs text-slate-500';
+    note.textContent = 'Tahmin yalnızca görünen biçime dayanır; sonuç kesin algoritma tespiti değildir. Girdi tarayıcıda kalır.'; out.appendChild(note);
+}
+$('hashIdBtn').addEventListener('click', renderHashId);
+$('hashIdInput').addEventListener('input', renderHashId);
+$('hashIdClear').addEventListener('click', () => { $('hashIdInput').value = ''; $('hashIdOut').replaceChildren(); $('hashIdInput').focus(); });
+
+function renderCompare() {
+    const raw = $('cmpHash').value.trim();
+    const el = $('cmpResult');
+    if (!raw) { el.innerHTML = ''; return; }
+    const lower = raw.toLowerCase();
+    const types = guessHashTypes(raw);
+    let html = types.length ? '<div class="text-slate-300"><i class="fa-solid fa-fingerprint mr-2 text-blue-400"></i>Olası türler:</div><ul class="list-disc pl-6 mt-1">' + types.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul><div class="text-xs text-slate-500 mt-1">Biçim tahminidir, kesin algoritma tespiti değildir.</div>' : '<div class="text-slate-400"><i class="fa-solid fa-circle-question mr-2"></i>Tür tanınamadı.</div>';
+    if (hashVals.length) {
+        const hit = hashVals.find(r => {
+            const hexv = [...r.raw].map(b => b.toString(16).padStart(2, '0')).join('');
+            return hexv === lower || r.value === raw;
+        });
+        html += hit
+            ? '<div class="text-emerald-400 mt-1"><i class="fa-solid fa-circle-check mr-2"></i>Eşleşti: bu hash, yukarıdaki metnin <b>' + esc(hit.label) + '</b> değeri.</div>'
+            : '<div class="text-red-400 mt-1"><i class="fa-solid fa-circle-xmark mr-2"></i>Yukarıdaki metinle eşleşen bir değer yok.</div>';
+    }
+    el.innerHTML = html;
+}
+
+$('hashOut').addEventListener('click', e => {
+    const b = e.target.closest('[data-hcopy]');
+    if (b) copyText(hashVals[+b.dataset.hcopy].value);
+});
+['hashText', 'hashKey'].forEach(id => $(id).addEventListener('input', renderHashes));
+$('hashFmt').addEventListener('change', renderHashes);
+$('cmpHash').addEventListener('input', renderCompare);
+$('bcCost').addEventListener('input', () => { $('costLabel').textContent = $('bcCost').value; });
+
+let srvHash = '';
+async function callHashApi(fields) {
+    const fd = new FormData();
+    Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+    const res = await fetch('/.netlify/functions/passguard-hash', { method: 'POST', body: fd });
+    let data = null;
+    try { data = await res.json(); } catch (_) {}
+    if (!data) throw new Error('Sunucu yanıtı okunamadı.');
+    if (!res.ok || data.error) throw new Error(data.error || 'İstek başarısız.');
+    return data;
+}
+
+async function makeServerHash(algo) {
+    const text = $('hashText').value;
+    const out = $('srvHashOut');
+    if (!text) { out.innerHTML = '<div class="text-sm text-amber-300">Önce yukarıya bir metin yaz.</div>'; return; }
+    const btns = [$('bcBtn'), $('argBtn')];
+    btns.forEach(b => b.disabled = true);
+    out.innerHTML = '<div class="text-sm text-slate-400"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Üretiliyor...</div>';
+    try {
+        const d = await callHashApi({ action: 'hash', algo, password: text, cost: $('bcCost').value });
+        srvHash = d.hash;
+        $('verifyHash').value = d.hash;
+        out.innerHTML = '<div class="out-row px-3 py-2.5 flex items-center gap-3"><div class="w-24 shrink-0 text-xs font-semibold text-purple-300">' + esc(d.algo) + '</div><div class="font-mono text-xs text-slate-200 break-all flex-1 select-all">' + esc(d.hash) + '</div><button type="button" class="btn-ghost" id="srvCopy"><i class="fa-regular fa-copy"></i></button></div>' +
+            (d.warning ? '<div class="text-xs text-amber-300 mt-1">' + esc(d.warning) + '</div>' : '');
+        $('srvCopy').addEventListener('click', () => copyText(srvHash));
+    } catch (e) {
+        out.innerHTML = '<div class="text-sm text-red-300">' + esc(e.message) + '</div>';
+    } finally {
+        btns.forEach(b => b.disabled = false);
+    }
+}
+$('bcBtn').addEventListener('click', () => makeServerHash('bcrypt'));
+$('argBtn').addEventListener('click', () => makeServerHash('argon2id'));
+$('verifyBtn').addEventListener('click', async () => {
+    const out = $('verifyOut');
+    const text = $('hashText').value;
+    const hash = $('verifyHash').value.trim();
+    if (!text || !hash) { out.innerHTML = '<span class="text-amber-300">Metin ve özet alanlarını doldur.</span>'; return; }
+    $('verifyBtn').disabled = true;
+    try {
+        const d = await callHashApi({ action: 'verify', password: text, hash });
+        out.innerHTML = d.match
+            ? '<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-2"></i>Eşleşti (' + esc(d.algo) + ').</span>'
+            : '<span class="text-red-400"><i class="fa-solid fa-circle-xmark mr-2"></i>Eşleşmedi.</span>';
+    } catch (e) {
+        out.innerHTML = '<span class="text-red-300">' + esc(e.message) + '</span>';
+    } finally {
+        $('verifyBtn').disabled = false;
+    }
+});
+
+/* ================= CVE ÇÖZÜMLEME ================= */
+const NVD_BASE = 'https://services.nvd.nist.gov/rest/json/cves/2.0';
+const EPSS_BASE = 'https://api.first.org/data/v1/epss';
+
+const SEV = {
+    CRITICAL: { tr: 'KRİTİK', color: '#ef4444' },
+    HIGH: { tr: 'YÜKSEK', color: '#f97316' },
+    MEDIUM: { tr: 'ORTA', color: '#eab308' },
+    LOW: { tr: 'DÜŞÜK', color: '#3b82f6' },
+    NONE: { tr: 'YOK', color: '#64748b' }
+};
+const sevInfo = s => SEV[String(s || '').toUpperCase()] || { tr: 'BİLİNMİYOR', color: '#64748b' };
+
+const CVSS_LABELS = {
+    '3': { AV: 'Saldırı vektörü', AC: 'Saldırı karmaşıklığı', PR: 'Gerekli yetki', UI: 'Kullanıcı etkileşimi', S: 'Kapsam', C: 'Gizlilik etkisi', I: 'Bütünlük etkisi', A: 'Erişilebilirlik etkisi' },
+    '4': { AV: 'Saldırı vektörü', AC: 'Saldırı karmaşıklığı', AT: 'Saldırı ön koşulları', PR: 'Gerekli yetki', UI: 'Kullanıcı etkileşimi', VC: 'Gizlilik etkisi', VI: 'Bütünlük etkisi', VA: 'Erişilebilirlik etkisi', SC: 'Ardıl sistem gizlilik', SI: 'Ardıl sistem bütünlük', SA: 'Ardıl sistem erişilebilirlik' },
+    '2': { AV: 'Saldırı vektörü', AC: 'Saldırı karmaşıklığı', Au: 'Kimlik doğrulama', C: 'Gizlilik etkisi', I: 'Bütünlük etkisi', A: 'Erişilebilirlik etkisi' }
+};
+const IMP3 = { N: 'Yok', L: 'Düşük', H: 'Yüksek' };
+const CVSS_VALUES = {
+    '3': { AV: { N: 'Ağ (uzaktan)', A: 'Komşu ağ', L: 'Yerel', P: 'Fiziksel' }, AC: { L: 'Düşük', H: 'Yüksek' }, PR: { N: 'Gerekmiyor', L: 'Düşük yetki', H: 'Yüksek yetki' }, UI: { N: 'Gerekmiyor', R: 'Gerekli' }, S: { U: 'Değişmez', C: 'Değişir (etki genişler)' }, C: IMP3, I: IMP3, A: IMP3 },
+    '4': { AV: { N: 'Ağ (uzaktan)', A: 'Komşu ağ', L: 'Yerel', P: 'Fiziksel' }, AC: { L: 'Düşük', H: 'Yüksek' }, AT: { N: 'Yok', P: 'Var' }, PR: { N: 'Gerekmiyor', L: 'Düşük yetki', H: 'Yüksek yetki' }, UI: { N: 'Gerekmiyor', P: 'Pasif', A: 'Aktif' }, VC: IMP3, VI: IMP3, VA: IMP3, SC: IMP3, SI: IMP3, SA: IMP3 },
+    '2': { AV: { N: 'Ağ (uzaktan)', A: 'Komşu ağ', L: 'Yerel' }, AC: { L: 'Düşük', M: 'Orta', H: 'Yüksek' }, Au: { N: 'Gerekmiyor', S: 'Tek kimlik doğrulama', M: 'Çoklu kimlik doğrulama' }, C: { N: 'Yok', P: 'Kısmi', C: 'Tam' }, I: { N: 'Yok', P: 'Kısmi', C: 'Tam' }, A: { N: 'Yok', P: 'Kısmi', C: 'Tam' } }
+};
+
+function parseVector(vec) {
+    const parts = String(vec || '').split('/');
+    let fam = '2';
+    const map = {};
+    for (const p of parts) {
+        const [k, v] = p.split(':');
+        if (k === 'CVSS') { fam = v && v.startsWith('4') ? '4' : '3'; continue; }
+        if (k && v) map[k] = v;
+    }
+    return { fam, map };
+}
+
+function decodeVector(vec) {
+    const { fam, map } = parseVector(vec);
+    const labels = CVSS_LABELS[fam], values = CVSS_VALUES[fam];
+    const rows = [];
+    for (const k of Object.keys(labels)) {
+        if (map[k] === undefined) continue;
+        rows.push([labels[k], (values[k] && values[k][map[k]]) || map[k]]);
+    }
+    return { fam, map, rows };
+}
+
+function summarizeVector(vec) {
+    const { fam, map } = parseVector(vec);
+    if (!vec || !map.AV) return '';
+    const av = { N: 'ağ üzerinden uzaktan', A: 'komşu (aynı) ağdan', L: 'yerel erişimle', P: 'fiziksel erişimle' }[map.AV] || '';
+    const parts = [];
+    parts.push('Bu açık ' + av + ' istismar edilebilir');
+    const auth = fam === '2' ? (map.Au === 'N') : (map.PR === 'N');
+    parts.push(auth ? 'kimlik doğrulaması gerektirmez' : 'bir miktar kimlik doğrulaması/yetki gerektirir');
+    if (fam !== '2') {
+        parts.push((map.UI === 'N') ? 'kullanıcı etkileşimi gerektirmez' : 'kullanıcının bir işlem yapmasına (ör. tıklama) ihtiyaç duyar');
+        const c = map.AC === 'L' ? 'saldırı karmaşıklığı düşüktür' : 'saldırı karmaşıklığı yüksektir';
+        parts.push(c);
+    } else {
+        parts.push(map.AC === 'L' ? 'saldırı karmaşıklığı düşüktür' : (map.AC === 'M' ? 'saldırı karmaşıklığı ortadır' : 'saldırı karmaşıklığı yüksektir'));
+    }
+    const lvl = fam === '2' ? { N: 0, P: 1, C: 2 } : { N: 0, L: 1, H: 2 };
+    const names = fam === '4' ? [['VC', 'gizlilik'], ['VI', 'bütünlük'], ['VA', 'erişilebilirlik']] : [['C', 'gizlilik'], ['I', 'bütünlük'], ['A', 'erişilebilirlik']];
+    const imp = names.map(([k, n]) => {
+        const v = lvl[map[k]];
+        return v === 2 ? n + ' etkisi yüksek' : v === 1 ? n + ' etkisi düşük' : null;
+    }).filter(Boolean);
+    let s = parts[0] + ', ' + parts.slice(1).join(', ') + '.';
+    s += imp.length ? ' Etki: ' + imp.join(', ') + '.' : ' Belirgin bir gizlilik/bütünlük/erişilebilirlik etkisi yok.';
+    if (fam !== '2' && map.S === 'C') s += ' Etki, savunmasız bileşenin sınırlarını aşıp başka bileşenlere de yayılabilir.';
+    return s;
+}
+
+function pickPrimaryMetric(metrics) {
+    const all = [];
+    const add = (arr, ver) => (arr || []).forEach(x => {
+        const d = x.cvssData || {};
+        all.push({ ver: String(d.version || ver), score: d.baseScore, sev: String(d.baseSeverity || x.baseSeverity || '').toUpperCase(), vec: d.vectorString || '', primary: x.type === 'Primary', src: x.source || '' });
+    });
+    add(metrics.cvssMetricV31, '3.1'); add(metrics.cvssMetricV40, '4.0'); add(metrics.cvssMetricV30, '3.0'); add(metrics.cvssMetricV2, '2.0');
+    const rank = m => (m.ver === '3.1' ? 0 : m.ver === '4.0' ? 2 : m.ver === '3.0' ? 4 : 6) + (m.primary ? 0 : 1);
+    all.sort((a, b) => rank(a) - rank(b));
+    return { primary: all[0] || null, all };
+}
+
+function summarizeAffected(configs) {
+    const map = new Map();
+    (configs || []).forEach(c => (c.nodes || []).forEach(n => (n.cpeMatch || []).forEach(m => {
+        if (!m.vulnerable) return;
+        const p = String(m.criteria || '').split(':');
+        if (p.length < 6) return;
+        const key = p[3] + '|' + p[4];
+        const rng = [m.versionStartIncluding && ('≥ ' + m.versionStartIncluding), m.versionStartExcluding && ('> ' + m.versionStartExcluding), m.versionEndIncluding && ('≤ ' + m.versionEndIncluding), m.versionEndExcluding && ('< ' + m.versionEndExcluding)].filter(Boolean).join(' ve ');
+        const ver = rng || ((p[5] && p[5] !== '*' && p[5] !== '-') ? p[5] : 'tüm sürümler');
+        if (!map.has(key)) map.set(key, { vendor: p[3], product: p[4], versions: new Set() });
+        map.get(key).versions.add(ver);
+    })));
+    return [...map.values()];
+}
+
+const fmtDate = s => { const d = new Date(s); return isNaN(d) ? '-' : d.toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' }); };
+const cleanName = s => String(s).replace(/_/g, ' ');
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : '#';
+
+function englishDescription(cve) {
+    const d = (cve.descriptions || []).find(x => x.lang === 'en') || (cve.descriptions || [])[0];
+    return d ? d.value : '';
+}
+
+function buildNvdUrl(q) {
+    if (/^CVE-\d{4}-\d{4,19}$/i.test(q)) return { mode: 'detail', id: q.toUpperCase(), url: NVD_BASE + '?cveId=' + encodeURIComponent(q.toUpperCase()) };
+    if (q.length >= 3 && /^[\p{L}\p{N} ._:+\/\-]+$/u.test(q)) return { mode: 'search', id: q, url: NVD_BASE + '?keywordSearch=' + encodeURIComponent(q) + '&resultsPerPage=10' };
+    return null;
+}
+
+async function fetchCve(q) {
+    const fd = new FormData();
+    fd.append('q', q);
+    let serverErr = null;
+    try {
+        const res = await fetch('/.netlify/functions/passguard-cve', { method: 'POST', body: fd });
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
+        if (data && data.ok) return data;
+        if (data && data.error && !data.upstream) throw new Error(data.error);
+        serverErr = (data && data.error) || 'Sunucu yanıt vermedi.';
+    } catch (e) {
+        if (e.message && !/Failed to fetch|NetworkError|Load failed/i.test(e.message)) throw e;
+        serverErr = 'Sunucuya ulaşılamadı.';
+    }
+    // Yedek: sunucu NVD'ye ulaşamıyorsa tarayıcıdan doğrudan dene
+    const spec = buildNvdUrl(q);
+    if (!spec) throw new Error('Geçersiz sorgu.');
+    try {
+        const r = await fetch(spec.url, { headers: { Accept: 'application/json' }, referrerPolicy: 'no-referrer' });
+        if (r.status === 403 || r.status === 429) throw new Error('NVD servisi istek sınırına ulaştı. Birkaç saniye sonra tekrar deneyin.');
+        if (!r.ok) throw new Error('NVD servisi beklenmeyen bir yanıt verdi (HTTP ' + r.status + ').');
+        const nvd = await r.json();
+        let epss = null;
+        if (spec.mode === 'detail' && nvd.vulnerabilities && nvd.vulnerabilities.length) {
+            try {
+                const er = await fetch(EPSS_BASE + '?cve=' + encodeURIComponent(spec.id));
+                const ej = await er.json();
+                const row = ej && ej.data && ej.data[0];
+                if (row) epss = { epss: parseFloat(row.epss), percentile: parseFloat(row.percentile), date: row.date };
+            } catch (_) {}
+        }
+        return { ok: true, mode: spec.mode, nvd, epss, cached: false };
+    } catch (e) {
+        if (e.message && /^NVD/.test(e.message)) throw e;
+        throw new Error('CVE servislerine ulaşılamadı. ' + (serverErr || '') + ' İnternet bağlantını kontrol edip tekrar dene.');
+    }
+}
+
+function renderCveDetail(vuln, epss) {
+    const cve = vuln.cve;
+    const { primary, all } = pickPrimaryMetric(cve.metrics || {});
+    const sev = primary ? sevInfo(primary.sev) : sevInfo('');
+    const desc = englishDescription(cve);
+    const decoded = primary ? decodeVector(primary.vec) : null;
+    const summary = primary ? summarizeVector(primary.vec) : '';
+    const kev = !!cve.cisaExploitAdd;
+    const weak = [...new Set((cve.weaknesses || []).flatMap(w => (w.description || []).map(d => d.value)))].filter(Boolean);
+    const affected = summarizeAffected(cve.configurations);
+    const refs = (cve.references || []).slice(0, 40);
+
+    const advice = [];
+    if (kev) advice.push('Bu açık, CISA\'nın "bilinen istismar edilen zafiyetler" (KEV) listesinde. Aktif olarak saldırılarda kullanılıyor; yamayı öncelikli uygula.');
+    if (epss && epss.epss >= 0.5) advice.push('EPSS değeri yüksek (%' + (epss.epss * 100).toFixed(1).replace('.', ',') + '): önümüzdeki 30 gün içinde istismar edilme olasılığı yüksek.');
+    if (primary && ['CRITICAL', 'HIGH'].includes(primary.sev)) advice.push('Önem derecesi yüksek; etkilenen yazılım sürümünü kontrol edip üreticinin yamalı sürümüne geç.');
+    if (refs.some(r => (r.tags || []).includes('Patch'))) advice.push('Referanslarda "Patch" etiketli bağlantılar var; yama bilgisi için onlara bak.');
+    if (primary && /AV:N/.test(primary.vec) && /(PR:N|Au:N)/.test(primary.vec)) advice.push('İnternetten, oturum açmadan erişilebiliyorsa etkilenen servisi geçici olarak güvenlik duvarıyla kısıtlamayı düşün.');
+    if (!advice.length) advice.push('Etkilenen yazılımı kullanıp kullanmadığını kontrol et ve üreticinin güvenlik duyurularını takip et.');
+
+    let html = '';
+    html += '<div class="glass-card rounded-2xl p-5 sm:p-6">' +
+        '<div class="flex flex-wrap items-start justify-between gap-4">' +
+        '<div class="min-w-0"><div class="font-mono text-xl sm:text-2xl font-bold text-white">' + esc(cve.id) + '</div>' +
+        '<div class="text-xs text-slate-500 mt-1">Yayın: ' + esc(fmtDate(cve.published)) + ' · Güncelleme: ' + esc(fmtDate(cve.lastModified)) + (cve.vulnStatus ? ' · Durum: ' + esc(cve.vulnStatus) : '') + '</div>' +
+        '<div class="flex flex-wrap gap-2 mt-3">' +
+        (kev ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/15 text-red-300 border border-red-500/40"><i class="fa-solid fa-fire mr-1"></i>CISA KEV · aktif istismar</span>' : '') +
+        (epss ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/40">EPSS %' + esc((epss.epss * 100).toFixed(2).replace('.', ',')) + ' (yüzdelik %' + esc((epss.percentile * 100).toFixed(1).replace('.', ',')) + ')</span>' : '') +
+        weak.map(w => '<span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700">' + esc(w) + '</span>').join('') +
+        '</div></div>' +
+        '<div class="text-center shrink-0"><div class="w-24 h-24 rounded-2xl flex flex-col items-center justify-center border" style="border-color:' + sev.color + '66;background:' + sev.color + '14">' +
+        '<div class="text-3xl font-extrabold" style="color:' + sev.color + '">' + (primary && primary.score != null ? esc(Number(primary.score).toFixed(1)) : '?') + '</div>' +
+        '<div class="text-[11px] font-semibold" style="color:' + sev.color + '">' + esc(sev.tr) + '</div></div>' +
+        (primary ? '<div class="text-[10px] text-slate-500 mt-1 font-mono">CVSS ' + esc(primary.ver) + '</div>' : '') + '</div></div></div>';
+
+    if (summary) {
+        html += '<div class="glass-card rounded-2xl p-5 border-l-4" style="border-left-color:' + sev.color + '"><h3 class="text-sm font-semibold text-white mb-2"><i class="fa-solid fa-language mr-2 text-blue-400"></i>Türkçe özet (CVSS vektöründen otomatik)</h3><p class="text-sm text-slate-300 leading-relaxed">' + esc(summary) + '</p></div>';
+    }
+
+    html += '<div class="glass-card rounded-2xl p-5"><h3 class="text-sm font-semibold text-white mb-2"><i class="fa-solid fa-file-lines mr-2 text-blue-400"></i>Açıklama (NVD, İngilizce)</h3><p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">' + esc(desc || 'Açıklama bulunamadı.') + '</p>' +
+        (desc ? '<a class="inline-block mt-3 text-xs text-blue-400 hover:text-blue-300" target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl=en&tl=tr&op=translate&text=' + encodeURIComponent(desc.slice(0, 4000)) + '"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Google Çeviri ile Türkçeye çevir</a>' : '') + '</div>';
+
+    if (decoded && decoded.rows.length) {
+        html += '<div class="grid md:grid-cols-2 gap-5"><div class="glass-card rounded-2xl p-5"><h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-sliders mr-2 text-blue-400"></i>CVSS ayrıntıları</h3><div class="space-y-1.5 text-sm">' +
+            decoded.rows.map(r => '<div class="flex justify-between gap-3 border-b border-slate-800/70 pb-1.5"><span class="text-slate-400">' + esc(r[0]) + '</span><span class="text-slate-200 text-right">' + esc(r[1]) + '</span></div>').join('') +
+            '</div><div class="font-mono text-[10px] text-slate-500 mt-3 break-all">' + esc(primary.vec) + '</div></div>';
+        html += '<div class="glass-card rounded-2xl p-5"><h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-layer-group mr-2 text-blue-400"></i>Tüm puanlar</h3><div class="space-y-2 text-sm">' +
+            all.map(m => { const s = sevInfo(m.sev); return '<div class="out-row px-3 py-2 flex items-center justify-between gap-3"><div><div class="text-slate-200">CVSS ' + esc(m.ver) + '</div><div class="text-[10px] text-slate-500 font-mono break-all">' + esc(m.src) + (m.primary ? ' · birincil' : '') + '</div></div><div class="font-bold" style="color:' + s.color + '">' + esc(m.score != null ? Number(m.score).toFixed(1) : '?') + ' <span class="text-[10px]">' + esc(s.tr) + '</span></div></div>'; }).join('') +
+            '</div></div></div>';
+    }
+
+    html += '<div class="glass-card rounded-2xl p-5"><h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-shield-halved mr-2 text-emerald-400"></i>Ne yapmalı?</h3><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-300">' + advice.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul>' +
+        (kev && cve.cisaRequiredAction ? '<p class="text-xs text-slate-400 mt-3"><b class="text-slate-300">CISA gerekli aksiyon (İngilizce):</b> ' + esc(cve.cisaRequiredAction) + (cve.cisaActionDue ? ' · Son tarih: ' + esc(fmtDate(cve.cisaActionDue)) : '') + '</p>' : '') + '</div>';
+
+    if (affected.length) {
+        html += '<div class="glass-card rounded-2xl p-5"><h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-box-open mr-2 text-blue-400"></i>Etkilenen ürünler <span class="text-slate-500 font-normal">(' + affected.length + ')</span></h3><div class="grid sm:grid-cols-2 gap-2 text-sm">' +
+            affected.slice(0, 24).map(a => { const v = [...a.versions]; return '<div class="out-row px-3 py-2"><div class="text-slate-200">' + esc(cleanName(a.vendor)) + ' / ' + esc(cleanName(a.product)) + '</div><div class="text-[11px] text-slate-500 font-mono">' + esc(v.slice(0, 4).join(', ') + (v.length > 4 ? ' +' + (v.length - 4) + ' daha' : '')) + '</div></div>'; }).join('') +
+            '</div>' + (affected.length > 24 ? '<p class="text-xs text-slate-500 mt-2">İlk 24 ürün gösteriliyor.</p>' : '') + '</div>';
+    }
+
+    if (refs.length) {
+        html += '<div class="glass-card rounded-2xl p-5"><h3 class="text-sm font-semibold text-white mb-3"><i class="fa-solid fa-link mr-2 text-blue-400"></i>Referanslar</h3><div class="space-y-1.5 text-xs">' +
+            refs.map(r => '<div class="flex items-start gap-2"><a class="text-blue-400 hover:text-blue-300 break-all flex-1" target="_blank" rel="noopener noreferrer nofollow" href="' + esc(safeUrl(r.url)) + '">' + esc(r.url) + '</a>' +
+                (r.tags || []).slice(0, 3).map(t => '<span class="shrink-0 px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">' + esc(t) + '</span>').join('') + '</div>').join('') +
+            '</div></div>';
+    }
+    return html;
+}
+
+function renderCveSearch(nvd) {
+    const list = nvd.vulnerabilities || [];
+    if (!list.length) return '<div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm">Sonuç bulunamadı.</div>';
+    let html = '<div class="text-xs text-slate-500">Toplam ' + Number(nvd.totalResults || list.length).toLocaleString('tr-TR') + ' kayıt bulundu; ilk ' + list.length + ' sonuç gösteriliyor. Ayrıntı için birine tıkla.</div>';
+    html += list.map(v => {
+        const c = v.cve;
+        const { primary } = pickPrimaryMetric(c.metrics || {});
+        const s = primary ? sevInfo(primary.sev) : sevInfo('');
+        const d = englishDescription(c);
+        return '<button type="button" data-open="' + esc(c.id) + '" class="glass-card w-full text-left rounded-2xl p-4 hover:border-blue-500/50 transition-all">' +
+            '<div class="flex items-center justify-between gap-3 mb-1"><span class="font-mono font-semibold text-white">' + esc(c.id) + '</span>' +
+            '<span class="text-xs font-bold px-2 py-0.5 rounded-full" style="color:' + s.color + ';background:' + s.color + '1a;border:1px solid ' + s.color + '55">' + (primary && primary.score != null ? esc(Number(primary.score).toFixed(1)) + ' · ' : '') + esc(s.tr) + '</span></div>' +
+            '<div class="text-xs text-slate-400 leading-relaxed">' + esc(d.length > 220 ? d.slice(0, 220) + '…' : d) + '</div>' +
+            '<div class="text-[11px] text-slate-600 mt-1">' + esc(fmtDate(c.published)) + '</div></button>';
+    }).join('');
+    return html;
+}
+
+async function runCve(q) {
+    q = q.trim();
+    if (!q) return;
+    $('cveInput').value = q;
+    $('cveError').classList.add('hidden-view');
+    $('cveResult').innerHTML = '';
+    $('cveLoading').classList.remove('hidden-view');
+    $('cveBtn').disabled = true;
+    try {
+        const data = await fetchCve(q);
+        const nvd = data.nvd || {};
+        const list = nvd.vulnerabilities || [];
+        if (data.mode === 'detail') {
+            $('cveResult').innerHTML = list.length ? renderCveDetail(list[0], data.epss) : '<div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm">Bu CVE kimliği NVD veritabanında bulunamadı.</div>';
+        } else {
+            $('cveResult').innerHTML = renderCveSearch(nvd);
+        }
+    } catch (e) {
+        $('cveError').textContent = e.message || 'Sorgu başarısız.';
+        $('cveError').classList.remove('hidden-view');
+    } finally {
+        $('cveLoading').classList.add('hidden-view');
+        $('cveBtn').disabled = false;
+    }
+}
+
+$('cveForm').addEventListener('submit', e => { e.preventDefault(); runCve($('cveInput').value); });
+document.querySelectorAll('.cve-ex').forEach(b => b.addEventListener('click', () => runCve(b.dataset.cve)));
+$('cveResult').addEventListener('click', e => {
+    const b = e.target.closest('[data-open]');
+    if (b) runCve(b.dataset.open);
+});
+
+/* ================= Başlangıç ================= */
+(function init() {
+    const h = (location.hash || '').replace('#', '');
+    if (['check', 'gen', 'hash', 'cve'].includes(h)) showTab(h);
+    renderHashes();
+})();
+</script>
+<script src="/assets/js/audit.js" defer></script></body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b1b"><meta name="robots" content="noindex,nofollow">
+<title>Blok Düşür — QWEROSY Mini Oyunlar</title>
+<style>
+:root{color-scheme:dark;--bg:#100b1b;--panel:#1b1230;--line:#ffffff20;--rose:#ff82b7;--lilac:#c4a7ff;--text:#f6efff;--muted:#aa9dbd}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px 36px;background:radial-gradient(circle at 50% -8%,#56307866,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;display:flex;justify-content:center}.wrap{width:min(100%,520px);animation:enter .5s ease both}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}a{color:var(--lilac);text-decoration:none;font-size:13px}.brand{color:#fff;font-weight:800;letter-spacing:.1em;font-size:13px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:800}h1{font-size:clamp(34px,9vw,48px);letter-spacing:-.06em;margin:8px 0 4px}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;align-items:start}.game-box{position:relative;padding:8px;border:1px solid var(--line);border-radius:16px;background:#211630;box-shadow:0 22px 55px #0005}canvas{display:block;width:100%;height:auto;aspect-ratio:1/2;background:#0c0913;border-radius:9px;touch-action:none}.side{display:grid;gap:10px}.stat{padding:9px 8px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;text-align:center}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em}.stat b{font-size:21px;font-variant-numeric:tabular-nums}.preview{padding:8px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;text-align:center}.preview canvas{width:80px;height:80px;aspect-ratio:1;margin:auto;background:transparent}.btn{border:1px solid var(--line);border-radius:10px;background:#ffffff0c;color:#fff;padding:10px 12px;font-weight:700;font-size:12px;cursor:pointer}.btn.primary{background:linear-gradient(110deg,var(--rose),var(--lilac));border:0;color:#211025}.status{min-height:22px;margin:12px 0 0;color:var(--rose);font-weight:700;font-size:13px}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.controls button{height:43px;border-radius:10px;border:1px solid var(--line);background:#ffffff0b;color:white;font-size:17px;touch-action:manipulation}.help{margin:12px 2px 0;color:var(--muted);font-size:12px;line-height:1.7}.help strong{color:#fff}@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@media(max-width:380px){.layout{grid-template-columns:minmax(0,1fr) 88px}.side{gap:7px}.stat{padding:7px 4px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/css/tool-navigation.css">
+</head>
+<body><main class="wrap">
+<header><a href="./">← Mini Oyunlar</a><span class="brand">QWEROSY / PLAY LAB</span></header>
+<nav class="qtn-nav" aria-label="QWEROSY araçları arasında gezinme">
+  <div class="qtn-inner">
+    <a class="qtn-home" href="../" aria-label="QWEROSY ana menü"><span class="qtn-mark">Q</span><span>Ana Menü</span></a>
+    <span class="qtn-divider" aria-hidden="true"></span>
+    <div class="qtn-links"><a href="../urllogger/">URLLogger</a><a href="../passguard/">PassGuard</a><a href="../passgen/">Password Lab</a><a href="../jwt-inspector/">JWT Inspector</a><a href="../header-inspector/">Header Inspector</a><a href="../url-check/">URL Risk Lens</a><a href="../hash-lab/">Hash Lab</a><a href="../cyberencoder/">CyberEncoder</a><a href="../dnslookup/">DNS Lookup</a><a href="../subnetcalc/">SubnetCalc</a><a href="../jsonstudio/">JSON Studio</a><a href="../diff-studio/">Diff Studio</a><a href="../uuid-lab/">UUID Lab</a><a href="../regextester/">Regex Tester</a><a href="../colorstudio/">Color Studio</a><a href="../timestamp/">Timestamp</a><a href="../qrstudio/">QR Studio</a><a href="../hesap-makinesi/">Hesap Makinesi</a><a href="../notepad/">Not Defteri</a><a href="../taskboard/">Görevler</a><a href="../pomodoro/">Pomodoro</a><a href="../son-hesap/">Olasılık Lab.</a><a href="../format-rehberi/">Format Rehberi</a><a href="../oyunlar/" aria-current="page">Mini Oyunlar</a><a href="../privacy/">Gizlilik</a></div>
+  </div>
+</nav>
+<div class="eyebrow">ARCADE · 02</div><h1>Blok Düşür</h1><p class="sub">Düşen blokları döndür, satırları tamamla ve tahtanın dolmasını önle.</p>
+<div class="layout"><div class="game-box"><canvas id="game" width="300" height="600" aria-label="Blok Düşür oyun alanı"></canvas></div><aside class="side"><div class="stat"><small>SKOR</small><b id="score">0</b></div><div class="stat"><small>REKOR</small><b id="best">0</b></div><div class="stat"><small>SEVİYE</small><b id="level">1</b></div><div class="stat"><small>SATIR</small><b id="lines">0</b></div><div class="preview"><small>SONRAKİ</small><canvas id="next" width="100" height="100"></canvas></div><button class="btn primary" id="start" type="button">Başlat</button><button class="btn" id="pause" type="button">Duraklat</button><button class="btn" id="restart" type="button">Yeniden</button></aside></div>
+<div class="controls" aria-label="Dokunmatik kontroller"><button type="button" data-act="left" aria-label="Sola">◀</button><button type="button" data-act="rotate" aria-label="Döndür">↻</button><button type="button" data-act="right" aria-label="Sağa">▶</button><button type="button" data-act="drop" aria-label="Hızlı düşür">⬇</button></div><p class="status" id="status" aria-live="polite">Başlat düğmesine bas.</p><p class="help"><strong>Kontroller:</strong> ← → hareket, ↑ döndür, ↓ hızlandır, Boşluk hızlı düşür, P duraklat. Telefonda düğmeleri kullan. Oyun ve rekor yalnızca bu tarayıcıda saklanır.</p>
+</main>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),canvas=$('#game'),ctx=canvas.getContext('2d'),nextCanvas=$('#next'),nctx=nextCanvas.getContext('2d');
+const COLS=10,ROWS=20,CELL=30,SHAPES=[
+ {name:'I',color:'#68dce5',m:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]]},
+ {name:'J',color:'#8298f8',m:[[1,0,0],[1,1,1],[0,0,0]]},
+ {name:'L',color:'#f2a66b',m:[[0,0,1],[1,1,1],[0,0,0]]},
+ {name:'O',color:'#f4d36e',m:[[1,1],[1,1]]},
+ {name:'S',color:'#83dfa5',m:[[0,1,1],[1,1,0],[0,0,0]]},
+ {name:'T',color:'#c69aff',m:[[0,1,0],[1,1,1],[0,0,0]]},
+ {name:'Z',color:'#ff83ad',m:[[1,1,0],[0,1,1],[0,0,0]]}
+];
+let board,bag=[],piece,nextPiece,score=0,lines=0,level=1,best=0,active=false,paused=false,over=false,dropAcc=0,last=0,raf=0;
+best=0;$('#best').textContent=best;
+function freshBag(){bag=SHAPES.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}
+function makePiece(def){return {m:def.m.map(r=>r.slice()),color:def.color,x:Math.floor((COLS-def.m[0].length)/2),y:0}}
+function take(){if(!bag.length)freshBag();return makePiece(bag.pop())}
+function collide(p,dx=0,dy=0,m=p.m){for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x]){const nx=p.x+x+dx,ny=p.y+y+dy;if(nx<0||nx>=COLS||ny>=ROWS||(ny>=0&&board[ny][nx]))return true}return false}
+function rotateMatrix(m){const n=m.length,out=Array.from({length:n},()=>Array(n).fill(0));for(let y=0;y<n;y++)for(let x=0;x<n;x++)out[x][n-1-y]=m[y][x];return out}
+function rotate(){if(!active||paused||over||!piece)return;const m=rotateMatrix(piece.m);for(const dx of [0,-1,1,-2,2])if(!collide(piece,dx,0,m)){piece.m=m;piece.x+=dx;draw();return}}
+function spawn(){piece=nextPiece||take();nextPiece=take();piece.x=Math.floor((COLS-piece.m[0].length)/2);piece.y=0;drawNext();if(collide(piece)){active=false;over=true;$('#start').disabled=false;$('#start').textContent='Yeniden başlat';$('#status').textContent='Oyun bitti. Yeniden ile tekrar başlayabilirsin.';saveBest()}}
+function saveBest(){if(score>best){best=score;$('#best').textContent=best}}
+function merge(){piece.m.forEach((row,y)=>row.forEach((v,x)=>{if(v&&piece.y+y>=0)board[piece.y+y][piece.x+x]=piece.color}));let cleared=0;board=board.filter(row=>{if(row.every(Boolean)){cleared++;return false}return true});while(board.length<ROWS)board.unshift(Array(COLS).fill(0));if(cleared){lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=1+Math.floor(lines/10);$('#status').textContent=cleared+' satır temizlendi!';saveBest()}spawn();updateStats()}
+function tick(){if(!active||paused||over)return;if(!collide(piece,0,1))piece.y++;else merge();draw()}
+function updateStats(){$('#score').textContent=score;$('#lines').textContent=lines;$('#level').textContent=level}
+function block(c,x,y,size=CELL){c.fillStyle=c;c.fillStyle=c;c.fillRect(x+1,y+1,size-2,size-2);}
+function draw(){ctx.clearRect(0,0,300,600);ctx.fillStyle='#0c0913';ctx.fillRect(0,0,300,600);ctx.strokeStyle='#ffffff0b';ctx.lineWidth=1;for(let x=0;x<=COLS;x++){ctx.beginPath();ctx.moveTo(x*CELL,0);ctx.lineTo(x*CELL,600);ctx.stroke()}for(let y=0;y<=ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*CELL);ctx.lineTo(300,y*CELL);ctx.stroke()}
+ board.forEach((row,y)=>row.forEach((v,x)=>{if(v)drawBlock(ctx,x*CELL,y*CELL,v)}));if(piece){let ghost={...piece,y:piece.y};while(!collide(ghost,0,1))ghost.y++;piece.m.forEach((row,y)=>row.forEach((v,x)=>{if(v){drawBlock(ctx,(piece.x+x)*CELL,(ghost.y+y)*CELL,piece.color,.23);drawBlock(ctx,(piece.x+x)*CELL,(piece.y+y)*CELL,piece.color)}}))}
+ if(!active||paused||over){ctx.fillStyle='#090711bb';ctx.fillRect(0,0,300,600);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 19px system-ui';ctx.fillText(over?'OYUN BİTTİ':paused?'DURAKLATILDI':'BLOK DÜŞÜR',150,285);ctx.font='12px system-ui';ctx.fillStyle='#cdbddf';ctx.fillText(over?'Yeniden başlat':paused?'Devam etmek için P':'Başlat düğmesine bas',150,310)}}
+function drawBlock(c,x,y,color,alpha=1){c.save();c.globalAlpha=alpha;c.fillStyle=color;c.fillRect(x+1,y+1,CELL-2,CELL-2);c.fillStyle='#ffffff24';c.fillRect(x+3,y+3,CELL-6,3);c.restore()}
+function drawNext(){nctx.clearRect(0,0,100,100);if(!nextPiece)return;const m=nextPiece.m,size=20,ox=(100-m[0].length*size)/2,oy=(100-m.length*size)/2;for(let y=0;y<m.length;y++)for(let x=0;x<m[y].length;x++)if(m[y][x]){nctx.fillStyle=nextPiece.color;nctx.fillRect(ox+x*size+1,oy+y*size+1,size-2,size-2)}}
+function act(a){if(!active||paused||over||!piece)return;if(a==='left'&&!collide(piece,-1,0))piece.x--;if(a==='right'&&!collide(piece,1,0))piece.x++;if(a==='down'){if(!collide(piece,0,1)){piece.y++;score++;saveBest()}else merge()}if(a==='rotate')rotate();if(a==='drop'){let n=0;while(!collide(piece,0,1)){piece.y++;n++}score+=n*2;merge()}updateStats();draw()}
+function start(){board=Array.from({length:ROWS},()=>Array(COLS).fill(0));bag=[];score=0;lines=0;level=1;active=true;paused=false;over=false;dropAcc=0;piece=null;nextPiece=take();spawn();updateStats();$('#start').disabled=true;$('#start').textContent='Oyun sürüyor';$('#status').textContent='Oyun başladı. İyi eğlenceler!';last=performance.now();if(!raf)raf=requestAnimationFrame(loop);draw()}
+function togglePause(){if(over)return;if(!active){return start()}paused=!paused;$('#start').disabled=!paused;$('#start').textContent=paused?'Devam et':'Oyun sürüyor';$('#pause').textContent=paused?'Devam':'Duraklat';$('#status').textContent=paused?'Oyun duraklatıldı.':'Devam ediyorsun.';draw()}
+function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(active&&!paused&&!over){dropAcc+=dt;const interval=Math.max(.09,.8-(level-1)*.065);if(dropAcc>=interval){dropAcc=0;tick()}}}
+document.addEventListener('keydown',e=>{const map={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'rotate',' ':'drop'};if(map[e.key]){e.preventDefault();if(!active&&!over)start();else act(map[e.key])}else if(e.key.toLowerCase()==='p'){e.preventDefault();togglePause()}});
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{if(!active&&!over)start();else act(b.dataset.act)}));$('#start').addEventListener('click',()=>{if(!active||over)start();else if(paused)togglePause()});$('#pause').addEventListener('click',togglePause);$('#restart').addEventListener('click',start);
+start();paused=true;$('#start').disabled=false;$('#start').textContent='Başlat';$('#pause').textContent='Devam';$('#status').textContent='Başlat düğmesine bas.';draw();
+})();
+</script><script src="/assets/js/audit.js" defer></script></body></html>

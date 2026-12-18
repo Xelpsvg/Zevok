@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Hesap Makinesi</title>
+
+  <style>
+    :root {
+      --bg: #091522;
+      --panel: rgba(13, 29, 43, 0.88);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #f4f8fb;
+      --muted: #9eb1c0;
+      --accent: #58d5dc;
+      --accent-dark: #163f4b;
+      --danger: #ff6b73;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 70% 15%, rgba(73, 200, 210, 0.18), transparent 38%),
+        radial-gradient(circle at 20% 80%, rgba(44, 112, 143, 0.24), transparent 35%),
+        linear-gradient(145deg, #0c1b28, #07111c);
+      background-attachment: fixed;
+    }
+
+    #calculator {
+      position: relative;
+      width: min(390px, calc(100vw - 32px));
+      margin: 18px auto;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #65f0ed, #32b7c8);
+      box-shadow: 0 0 20px rgba(88, 213, 220, 0.35);
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .status.error { color: var(--danger); }
+
+    .screen {
+      position: relative;
+      min-height: 128px;
+      padding: 15px 17px 13px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(4, 13, 21, 0.46);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    #expression {
+      color: var(--muted);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-align: right;
+      min-height: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #result {
+      color: #fff;
+      font-size: 31px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-align: right;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    #result small {
+      color: var(--accent);
+      font-size: 0.55em;
+      margin-left: 4px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .calc-button {
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--text);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease,
+        border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .calc-button:hover { background: rgba(255, 255, 255, 0.1); }
+    .calc-button:active { transform: translateY(2px); }
+    .calc-button:focus-visible,
+    .history-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .calc-button.number { color: #eef8fa; }
+    .calc-button.operator { color: #d8f5f4; background: var(--accent-dark); }
+    .calc-button.danger { color: var(--danger); }
+
+    .calc-button.active,
+    .calc-button.operator.active,
+    .calc-button.equals {
+      color: #061319;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(88, 213, 220, 0.25);
+    }
+
+    .footer {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .hint strong { color: var(--text); font-weight: 600; }
+
+    #history {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      min-height: 36px;
+    }
+
+    .history-button {
+      flex: 0 0 auto;
+      min-width: 95px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font: 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-align: right;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .history-button:hover,
+    .history-button.active {
+      color: var(--text);
+      background: rgba(88, 213, 220, 0.12);
+    }
+
+    @media (max-width: 600px) {
+      #calculator { margin: 12px auto; padding: 16px; border-radius: 20px; }
+      #result { font-size: 27px; }
+      .calc-button { min-height: 44px; font-size: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+<link rel="stylesheet" href="../assets/css/tool-navigation.css">
+</head>
+<body>
+<nav class="qtn-nav" aria-label="QWEROSY araçları arasında gezinme">
+  <div class="qtn-inner">
+    <a class="qtn-home" href="../" aria-label="QWEROSY ana menü"><span class="qtn-mark">Q</span><span>Ana Menü</span></a>
+    <span class="qtn-divider" aria-hidden="true"></span>
+    <div class="qtn-links"><a href="../urllogger/">URLLogger</a><a href="../passguard/">PassGuard</a><a href="../passgen/">Password Lab</a><a href="../jwt-inspector/">JWT Inspector</a><a href="../header-inspector/">Header Inspector</a><a href="../url-check/">URL Risk Lens</a><a href="../hash-lab/">Hash Lab</a><a href="../cyberencoder/">CyberEncoder</a><a href="../dnslookup/">DNS Lookup</a><a href="../subnetcalc/">SubnetCalc</a><a href="../jsonstudio/">JSON Studio</a><a href="../diff-studio/">Diff Studio</a><a href="../uuid-lab/">UUID Lab</a><a href="../regextester/">Regex Tester</a><a href="../colorstudio/">Color Studio</a><a href="../timestamp/">Timestamp</a><a href="../qrstudio/">QR Studio</a><a href="../hesap-makinesi/" aria-current="page">Hesap Makinesi</a><a href="../notepad/">Not Defteri</a><a href="../taskboard/">Görevler</a><a href="../pomodoro/">Pomodoro</a><a href="../son-hesap/">Olasılık Lab.</a><a href="../format-rehberi/">Format Rehberi</a><a href="../oyunlar/">Mini Oyunlar</a><a href="../privacy/">Gizlilik</a></div>
+  </div>
+</nav>
+
+  <main id="calculator" aria-label="Hesap makinesi">
+    <div class="header">
+      <div class="brand"><span class="brand-mark"></span>HESAPLA</div>
+      <div class="status" id="status">Hazır</div>
+    </div>
+
+    <div class="screen" aria-live="polite">
+      <div id="expression"></div>
+      <div id="result">0</div>
+    </div>
+
+    <div class="buttons" id="buttons">
+      <button class="calc-button danger" data-action="clear">AC</button>
+      <button class="calc-button" data-action="backspace" aria-label="Geri sil">⌫</button>
+      <button class="calc-button" data-action="percent">%</button>
+      <button class="calc-button operator" data-op="/">÷</button>
+
+      <button class="calc-button number" data-num="7">7</button>
+      <button class="calc-button number" data-num="8">8</button>
+      <button class="calc-button number" data-num="9">9</button>
+      <button class="calc-button operator" data-op="*">×</button>
+
+      <button class="calc-button number" data-num="4">4</button>
+      <button class="calc-button number" data-num="5">5</button>
+      <button class="calc-button number" data-num="6">6</button>
+      <button class="calc-button operator" data-op="-">−</button>
+
+      <button class="calc-button number" data-num="1">1</button>
+      <button class="calc-button number" data-num="2">2</button>
+      <button class="calc-button number" data-num="3">3</button>
+      <button class="calc-button operator" data-op="+">+</button>
+
+      <button class="calc-button" data-action="sign">±</button>
+      <button class="calc-button number" data-num="0">0</button>
+      <button class="calc-button number" data-action="decimal">,</button>
+      <button class="calc-button equals" data-action="equals">=</button>
+    </div>
+
+    <div class="footer">
+      <div class="hint"><strong>Klavye:</strong> rakamlar, + − * /, Enter (=), Backspace, Esc (AC)</div>
+      <div id="history" aria-label="Geçmiş"></div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SYMBOLS = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+      var MAX_DIGITS = 15;
+      var MAX_HISTORY = 8;
+
+      var state = { current: "0", previous: null, op: null, overwrite: true, error: false, justEvaluated: false };
+      var history = [];
+
+      var elResult = document.getElementById("result");
+      var elExpr = document.getElementById("expression");
+      var elStatus = document.getElementById("status");
+      var elHistory = document.getElementById("history");
+      var opButtons = document.querySelectorAll("[data-op]");
+
+      function fmt(str) {
+        if (str === "Hata") return str;
+        var neg = str.charAt(0) === "-";
+        if (neg) str = str.slice(1);
+        var parts = str.split(".");
+        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        var out = intPart + (parts.length > 1 ? "," + parts[1] : "");
+        return (neg ? "-" : "") + out;
+      }
+
+      function toStr(n) {
+        if (!isFinite(n)) return "Hata";
+        n = parseFloat(n.toPrecision(12));
+        var s = String(n);
+        if (s.indexOf("e") !== -1) s = n.toExponential(6).replace(/\.?0+e/, "e");
+        return s;
+      }
+
+      function compute(a, b, op) {
+        switch (op) {
+          case "+": return a + b;
+          case "-": return a - b;
+          case "*": return a * b;
+          case "/": return b === 0 ? NaN : a / b;
+        }
+        return b;
+      }
+
+      function render() {
+        elResult.innerHTML = "";
+        elResult.appendChild(document.createTextNode(fmt(state.current)));
+        if (state.op && !state.error) {
+          var small = document.createElement("small");
+          small.textContent = SYMBOLS[state.op];
+          elResult.appendChild(small);
+        }
+        var len = elResult.textContent.length;
+        elResult.style.fontSize = len > 14 ? "20px" : len > 11 ? "25px" : "";
+
+        elStatus.textContent = state.error ? "Hata" : "Hazır";
+        elStatus.classList.toggle("error", state.error);
+
+        opButtons.forEach(function (b) {
+          b.classList.toggle("active", !state.error && state.op === b.dataset.op && state.overwrite && state.previous !== null);
+        });
+      }
+
+      function setExpr(text) { elExpr.textContent = text || ""; }
+
+      function reset() {
+        state = { current: "0", previous: null, op: null, overwrite: true, error: false, justEvaluated: false };
+        setExpr("");
+        render();
+      }
+
+      function inputDigit(d) {
+        if (state.error) reset();
+        if (state.justEvaluated) { state.previous = null; state.op = null; setExpr(""); state.justEvaluated = false; }
+        if (state.overwrite) {
+          state.current = d;
+          state.overwrite = false;
+        } else {
+          if (state.current.replace(/[-.]/g, "").length >= MAX_DIGITS) return;
+          state.current = state.current === "0" ? d : state.current + d;
+        }
+        render();
+      }
+
+      function inputDecimal() {
+        if (state.error) reset();
+        if (state.justEvaluated) { state.previous = null; state.op = null; setExpr(""); state.justEvaluated = false; }
+        if (state.overwrite) { state.current = "0."; state.overwrite = false; }
+        else if (state.current.indexOf(".") === -1) state.current += ".";
+        render();
+      }
+
+      function chooseOp(op) {
+        if (state.error) return;
+        var cur = parseFloat(state.current);
+        if (state.op && !state.overwrite) {
+          var res = compute(state.previous, cur, state.op);
+          if (!isFinite(res)) return fail();
+          state.previous = parseFloat(toStr(res));
+          state.current = toStr(res);
+        } else if (!state.op || state.justEvaluated) {
+          state.previous = cur;
+        }
+        state.op = op;
+        state.overwrite = true;
+        state.justEvaluated = false;
+        setExpr(fmt(toStr(state.previous)) + " " + SYMBOLS[op]);
+        render();
+      }
+
+      function fail() {
+        state.current = "Hata";
+        state.error = true;
+        state.previous = null;
+        state.op = null;
+        state.overwrite = true;
+        render();
+      }
+
+      function equals() {
+        if (state.error || !state.op || state.previous === null) return;
+        var a = state.previous;
+        var b = parseFloat(state.current);
+        var res = compute(a, b, state.op);
+        var line = fmt(toStr(a)) + " " + SYMBOLS[state.op] + " " + fmt(toStr(b));
+        if (!isFinite(res)) { setExpr(line + " ="); return fail(); }
+        var out = toStr(res);
+        setExpr(line + " =");
+        addHistory(line, out);
+        state.current = out;
+        state.previous = null;
+        state.op = null;
+        state.overwrite = true;
+        state.justEvaluated = true;
+        render();
+      }
+
+      function percent() {
+        if (state.error) return;
+        var cur = parseFloat(state.current);
+        var val = state.previous !== null && state.op && (state.op === "+" || state.op === "-")
+          ? state.previous * cur / 100
+          : cur / 100;
+        state.current = toStr(val);
+        state.overwrite = false;
+        render();
+      }
+
+      function toggleSign() {
+        if (state.error || state.current === "0") return;
+        state.current = state.current.charAt(0) === "-" ? state.current.slice(1) : "-" + state.current;
+        render();
+      }
+
+      function backspace() {
+        if (state.error) return reset();
+        if (state.overwrite) return;
+        var s = state.current.slice(0, -1);
+        if (s === "" || s === "-") { s = "0"; state.overwrite = true; }
+        state.current = s;
+        render();
+      }
+
+      function addHistory(line, out) {
+        history.unshift({ line: line, out: out });
+        if (history.length > MAX_HISTORY) history.pop();
+        renderHistory();
+      }
+
+      function renderHistory() {
+        elHistory.innerHTML = "";
+        history.forEach(function (h) {
+          var b = document.createElement("button");
+          b.className = "history-button";
+          b.type = "button";
+          b.title = h.line + " = " + fmt(h.out);
+          b.textContent = "= " + fmt(h.out);
+          b.addEventListener("click", function () {
+            state.current = h.out;
+            state.error = false;
+            state.overwrite = true;
+            state.justEvaluated = true;
+            state.previous = null;
+            state.op = null;
+            setExpr(h.line + " =");
+            render();
+          });
+          elHistory.appendChild(b);
+        });
+      }
+
+      document.getElementById("buttons").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.num !== undefined && !btn.dataset.action) return inputDigit(btn.dataset.num);
+        if (btn.dataset.op) return chooseOp(btn.dataset.op);
+        switch (btn.dataset.action) {
+          case "clear": return reset();
+          case "backspace": return backspace();
+          case "percent": return percent();
+          case "sign": return toggleSign();
+          case "decimal": return inputDecimal();
+          case "equals": return equals();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var k = e.key;
+        if (/^[0-9]$/.test(k)) inputDigit(k);
+        else if (k === "." || k === ",") inputDecimal();
+        else if (k === "+" || k === "-" || k === "*" || k === "/") { e.preventDefault(); chooseOp(k); }
+        else if (k === "Enter" || k === "=") { e.preventDefault(); equals(); }
+        else if (k === "Backspace") backspace();
+        else if (k === "Escape") reset();
+        else if (k === "%") percent();
+        else return;
+      });
+
+      render();
+    })();
+  </script>
+<script src="/assets/js/audit.js" defer></script></body>
+</html>
